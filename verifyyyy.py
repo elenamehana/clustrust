@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+"""
+
+import numpy as np
+from cluster_explorer.core.calibrate import calibrated_sweep, verdict
+
+X = np.random.default_rng(0).normal(size=(500, 2))   # data with NO clusters
+cal = calibrated_sweep(X, k_range=range(2, 7), n_null=10)
+print(verdict(cal))
+print(cal[["algorithm", "k", "silhouette", "silhouette_z"]].head(10))
+
+
+
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from cluster_explorer.core.calibrate import calibrated_sweep, verdict
+
+X = StandardScaler().fit_transform(pd.read_csv("overlap_blobs.csv").to_numpy())
+cal = calibrated_sweep(X, k_range=range(2, 7), n_null=10)
+print(verdict(cal))
+print(cal[["algorithm", "k", "silhouette", "silhouette_z"]].head(10))
+"""
+
+import numpy as np, pandas as pd
+pd.DataFrame(np.random.default_rng(0).normal(size=(500, 2)), columns=["x1", "x2"]).to_csv("noise.csv", index=False)

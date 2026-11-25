@@ -1,0 +1,38 @@
+{
+  "created": "2026-11-25T19:01:17",
+  "settings": {
+    "csv_path": "overlap_blobs.csv",
+    "columns": [
+      "x1",
+      "x2"
+    ],
+    "scale": "standard",
+    "algorithms": [
+      "kmeans",
+      "agglomerative",
+      "gmm"
+    ],
+    "k_min": 2,
+    "k_max": 8,
+    "seed": 42,
+    "n_null": 10,
+    "consensus_algorithm": "kmeans",
+    "consensus_k": 4
+  },
+  "environment": {
+    "python": "3.12.4",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "scikit-learn": "1.4.2",
+      "scipy": "1.13.1",
+      "matplotlib": "3.8.4",
+      "cluster-explorer": "0.1.0"
+    }
+  },
+  "verdict": {
+    "label": "Weak or ambiguous structure",
+    "reason": "Indices beat the null but disagree on k: silhouette -> 3, calinski_harabasz -> 4, davies_bouldin -> 3"
+  }
+}
