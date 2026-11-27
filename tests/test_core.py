@@ -16,6 +16,8 @@ from cluster_explorer.io.export import build_config, script_text
 from cluster_explorer.core.agreement import agreement
 from cluster_explorer.core.tendency import hopkins, tendency_check
 from cluster_explorer.core.profiles import cluster_profiles
+from cluster_explorer.core.evidence import evidence_profile, decide
+
 @pytest.fixture
 def easy_data():
     X, _ = make_blobs(n_samples=300, centers=4, random_state=42)
@@ -142,3 +144,16 @@ def test_prepare_median_keeps_all_rows_and_pca_reduces_columns():
     assert X.shape == (4, 2)
     assert cols == ["PC1", "PC2"]
     assert len(numeric_frame(df, "drop")) == 3
+
+def test_evidence_on_noise_says_no_clusters():
+    X = np.random.default_rng(0).normal(size=(200, 3))
+    prof, _ = evidence_profile(X, algorithms=("kmeans", "gmm"), k_range=range(2, 5),
+                               n_null=8, n_rounds=8)
+    assert decide(prof)[0] == "No evidence of clusters"
+
+
+def test_evidence_on_easy_blobs_is_not_no_clusters(easy_data):
+    prof, _ = evidence_profile(easy_data, algorithms=("kmeans", "gmm"),
+                               k_range=range(2, 6), n_null=8, n_rounds=8)
+    assert decide(prof)[0] != "No evidence of clusters"
+    assert {"stability", "pac", "agreement"} <= set(prof.columns)

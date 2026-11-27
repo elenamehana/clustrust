@@ -13,3 +13,4 @@ where = ["src"]
 
 [project.optional-dependencies]
 full = ["diptest"]
+dev = ["pytest", "pytest-cov"]

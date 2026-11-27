@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: "Mehana"
+    given-names: "Elena"
+  - family-names: "Lichaa"
+    given-names: "Lynn"
+title: "Cluster Explorer"
+version: 0.1.0
+date-released: 2026-12-05
+license: MIT
+url: "https://github.com/elenamehana/cluster-explorer"
