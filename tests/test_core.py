@@ -5,18 +5,18 @@ from sklearn.datasets import make_blobs
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import adjusted_rand_score
 
-from cluster_explorer.core.algorithms import get_labels
-from cluster_explorer.core.indices import score
-from cluster_explorer.core.stability import stability, cluster_jaccard
-from cluster_explorer.io.loaders import numeric_frame, prepare
-from cluster_explorer.core.runner import sweep, stability_sweep
-from cluster_explorer.core.consensus import consensus, pac, point_confidence
-from cluster_explorer.core.calibrate import calibrated_sweep, verdict
-from cluster_explorer.io.export import build_config, script_text
-from cluster_explorer.core.agreement import agreement
-from cluster_explorer.core.tendency import hopkins, tendency_check
-from cluster_explorer.core.profiles import cluster_profiles
-from cluster_explorer.core.evidence import evidence_profile, decide
+from clustrust.core.algorithms import get_labels
+from clustrust.core.indices import score
+from clustrust.core.stability import stability, cluster_jaccard
+from clustrust.io.loaders import numeric_frame, prepare
+from clustrust.core.runner import sweep, stability_sweep
+from clustrust.core.consensus import consensus, pac, point_confidence
+from clustrust.core.calibrate import calibrated_sweep, verdict
+from clustrust.io.export import build_config, script_text
+from clustrust.core.agreement import agreement
+from clustrust.core.tendency import hopkins, tendency_check
+from clustrust.core.profiles import cluster_profiles
+from clustrust.core.evidence import evidence_profile, decide
 
 @pytest.fixture
 def easy_data():

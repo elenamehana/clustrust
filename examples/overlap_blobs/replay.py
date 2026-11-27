@@ -1,9 +1,9 @@
-"""Replay of a Cluster Explorer session. Generated automatically."""
+"""Replay of a ClusTrust session. Generated automatically."""
 import pandas as pd
-from cluster_explorer.io.loaders import load_csv, prepare
-from cluster_explorer.core.runner import sweep, stability_sweep
-from cluster_explorer.core.calibrate import calibrated_sweep, verdict
-from cluster_explorer.core.consensus import consensus
+from clustrust.io.loaders import load_csv, prepare
+from clustrust.core.runner import sweep, stability_sweep
+from clustrust.core.calibrate import calibrated_sweep, verdict
+from clustrust.core.consensus import consensus
 
 SEED = 42
 ALGORITHMS = ['kmeans', 'agglomerative', 'gmm']

@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import adjusted_rand_score
 
-from cluster_explorer.core.algorithms import get_labels, SEED
+from clustrust.core.algorithms import get_labels, SEED
 
 
 def stability(name: str, X: np.ndarray, k: int, n_rounds: int = 20,

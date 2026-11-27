@@ -1,9 +1,9 @@
 """Runs every algorithm for every k and collects the results in one table."""
 import pandas as pd
 
-from cluster_explorer.core.algorithms import get_labels, ALGORITHMS, SEED
-from cluster_explorer.core.indices import score
-from cluster_explorer.core.stability import stability
+from clustrust.core.algorithms import get_labels, ALGORITHMS, SEED
+from clustrust.core.indices import score
+from clustrust.core.stability import stability
 
 
 def sweep(X, algorithms=ALGORITHMS, k_range=range(2, 9), seed: int = SEED) -> pd.DataFrame:

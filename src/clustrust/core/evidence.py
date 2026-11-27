@@ -2,11 +2,11 @@
 import numpy as np
 import pandas as pd
 
-from cluster_explorer.core.algorithms import ALGORITHMS, SEED
-from cluster_explorer.core.calibrate import calibrated_sweep, INDEX_COLS
-from cluster_explorer.core.runner import stability_sweep
-from cluster_explorer.core.consensus import consensus, pac
-from cluster_explorer.core.agreement import agreement
+from clustrust.core.algorithms import ALGORITHMS, SEED
+from clustrust.core.calibrate import calibrated_sweep, INDEX_COLS
+from clustrust.core.runner import stability_sweep
+from clustrust.core.consensus import consensus, pac
+from clustrust.core.agreement import agreement
 
 DEFAULTS = {"z": 2.0, "min_indices": 2, "stability": 0.8, "pac": 0.2, "agreement": 0.7}
 

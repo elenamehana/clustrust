@@ -3,8 +3,8 @@ import numpy as np
 from sklearn.decomposition import PCA
 from sklearn.neighbors import NearestNeighbors
 
-from cluster_explorer.core.algorithms import SEED
-from cluster_explorer.core.null import gaussian_null
+from clustrust.core.algorithms import SEED
+from clustrust.core.null import gaussian_null
 
 
 def hopkins(X: np.ndarray, rng: np.random.Generator, m: int | None = None) -> float:

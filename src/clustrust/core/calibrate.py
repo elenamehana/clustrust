@@ -2,9 +2,9 @@
 import numpy as np
 import pandas as pd
 
-from cluster_explorer.core.algorithms import ALGORITHMS, SEED
-from cluster_explorer.core.runner import sweep
-from cluster_explorer.core.null import gaussian_null
+from clustrust.core.algorithms import ALGORITHMS, SEED
+from clustrust.core.runner import sweep
+from clustrust.core.null import gaussian_null
 
 INDEX_COLS = ["silhouette", "calinski_harabasz", "davies_bouldin"]
 

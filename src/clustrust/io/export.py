@@ -8,7 +8,7 @@ from importlib import metadata
 
 def environment() -> dict:
     """Python version and the versions of the main libraries."""
-    pkgs = ["numpy", "pandas", "scikit-learn", "scipy", "matplotlib", "cluster-explorer"]
+    pkgs = ["numpy", "pandas", "scikit-learn", "scipy", "matplotlib", "clustrust"]
     versions = {}
     for p in pkgs:
         try:
@@ -39,12 +39,12 @@ def save_json(config: dict, path: str, verdict_text=None, reason=None) -> None:
 def script_text(config: dict) -> str:
     """Python code that repeats the analysis exactly."""
     c = config
-    return f'''"""Replay of a Cluster Explorer session. Generated automatically."""
+    return f'''"""Replay of a ClusTrust session. Generated automatically."""
 import pandas as pd
-from cluster_explorer.io.loaders import load_csv, prepare
-from cluster_explorer.core.runner import sweep, stability_sweep
-from cluster_explorer.core.calibrate import calibrated_sweep, verdict
-from cluster_explorer.core.consensus import consensus
+from clustrust.io.loaders import load_csv, prepare
+from clustrust.core.runner import sweep, stability_sweep
+from clustrust.core.calibrate import calibrated_sweep, verdict
+from clustrust.core.consensus import consensus
 
 SEED = {c["seed"]!r}
 ALGORITHMS = {c["algorithms"]!r}

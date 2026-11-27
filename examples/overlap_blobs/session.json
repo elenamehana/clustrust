@@ -28,7 +28,7 @@
       "scikit-learn": "1.4.2",
       "scipy": "1.13.1",
       "matplotlib": "3.8.4",
-      "cluster-explorer": "0.1.0"
+      "clustrust": "0.1.0"
     }
   },
   "verdict": {

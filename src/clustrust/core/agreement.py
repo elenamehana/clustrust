@@ -3,7 +3,7 @@ from itertools import combinations
 import pandas as pd
 from sklearn.metrics import adjusted_rand_score
 
-from cluster_explorer.core.algorithms import get_labels, ALGORITHMS, SEED
+from clustrust.core.algorithms import get_labels, ALGORITHMS, SEED
 
 
 def agreement(X, k: int, algorithms=ALGORITHMS, seed: int = SEED) -> pd.DataFrame:

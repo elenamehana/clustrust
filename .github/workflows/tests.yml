@@ -19,4 +19,4 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[full,dev]"
       - name: Test with coverage
-        run: pytest --cov=cluster_explorer.core --cov-report=term-missing --cov-fail-under=70
+        run: pytest --cov=clustrust.core --cov-report=term-missing --cov-fail-under=70

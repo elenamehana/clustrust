@@ -11,12 +11,12 @@ import numpy as np
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
-from cluster_explorer.core.algorithms import ALGORITHMS, SEED
-from cluster_explorer.core.runner import sweep, stability_sweep
-from cluster_explorer.core.consensus import consensus
-from cluster_explorer.io.loaders import load_csv, prepare
-from cluster_explorer.core.calibrate import calibrated_sweep, verdict, INDEX_COLS
-from cluster_explorer.io.export import build_config, save_json, save_script
+from clustrust.core.algorithms import ALGORITHMS, SEED
+from clustrust.core.runner import sweep, stability_sweep
+from clustrust.core.consensus import consensus
+from clustrust.io.loaders import load_csv, prepare
+from clustrust.core.calibrate import calibrated_sweep, verdict, INDEX_COLS
+from clustrust.io.export import build_config, save_json, save_script
 
 MAX_ROWS_CONSENSUS = 2000  # the co-association matrix has n x n entries
 
@@ -24,7 +24,7 @@ MAX_ROWS_CONSENSUS = 2000  # the co-association matrix has n x n entries
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Clustering Validity Explorer")
+        self.title("ClusTrust")
         self.geometry("1200x700")
         self.X = None
         self.results = None
