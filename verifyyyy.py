@@ -32,5 +32,8 @@ X = StandardScaler().fit_transform(pd.read_csv("C:/Users/ABM/Documents/cluster-e
 # for the second run use "overlap_blobs" instead (put the file in Spyder's working folder)
 
 prof, cal = evidence_profile(X, k_range=range(2, 7), n_null=10, n_rounds=15)
-print(prof.round(3))
-print(decide(prof))
+#pd.set_option("display.max_columns", None)
+#pd.set_option("display.width", 200)
+#print(prof.round(3))
+#print(decide(prof))
+prof.round(3).to_csv("evidence_noise.csv", index=False)

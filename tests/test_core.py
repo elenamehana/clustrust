@@ -157,3 +157,28 @@ def test_evidence_on_easy_blobs_is_not_no_clusters(easy_data):
                                k_range=range(2, 6), n_null=8, n_rounds=8)
     assert decide(prof)[0] != "No evidence of clusters"
     assert {"stability", "pac", "agreement"} <= set(prof.columns)
+    
+def _prof(rows):
+    return pd.DataFrame(rows, columns=["k", "silhouette_z", "calinski_harabasz_z",
+                                       "davies_bouldin_z", "stability", "pac", "agreement"])
+
+
+def test_decide_clear_structure_when_one_k_passes():
+    prof = _prof([[2, 5, 5, 5, 0.5, 0.5, 0.5],
+                  [3, 10, 10, 10, 0.95, 0.05, 0.9],
+                  [4, 1, 1, 1, 0.9, 0.3, 0.9]])
+    assert decide(prof)[0] == "Clear structure"
+
+
+def test_decide_ambiguous_when_several_k_pass():
+    prof = _prof([[3, 10, 10, 10, 0.95, 0.05, 0.9],
+                  [4, 10, 10, 10, 0.95, 0.05, 0.9]])
+    assert decide(prof)[0] == "Weak or ambiguous structure"
+
+
+def test_decide_names_the_closest_k_when_none_passes():
+    prof = _prof([[3, 10, 10, 10, 0.5, 0.05, 0.9],
+                  [4, 1, 1, 1, 0.5, 0.5, 0.5]])
+    v, reason = decide(prof)
+    assert v == "Weak or ambiguous structure"
+    assert "k=3 fails only stability" in reason
