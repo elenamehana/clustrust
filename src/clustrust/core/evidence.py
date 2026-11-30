@@ -1,4 +1,6 @@
 """Evidence profile: combine calibrated indices, stability, PAC and agreement per k."""
+from collections import Counter
+
 import numpy as np
 import pandas as pd
 
@@ -7,14 +9,21 @@ from clustrust.core.calibrate import calibrated_sweep, INDEX_COLS
 from clustrust.core.runner import stability_sweep
 from clustrust.core.consensus import consensus, pac
 from clustrust.core.agreement import agreement
+from clustrust.core.defaults import value
 
-DEFAULTS = {"z": 2.0, "min_indices": 2, "stability": 0.8, "pac": 0.2, "agreement": 0.7}
+DEFAULTS = {"z": value("z_cutoff"), "min_indices": value("min_indices"),
+            "stability": value("stability_ari"), "agreement": value("agreement_ari")}
 
 
-def evidence_profile(X, algorithms=ALGORITHMS, k_range=range(2, 9), n_null: int = 20,
-                     n_rounds: int = 20, seed: int = SEED, cons_algo: str = "kmeans"):
-    """Return (per-k table, calibrated table). One row per k."""
-    cal = calibrated_sweep(X, algorithms, k_range, n_null=n_null, seed=seed)
+def evidence_profile(X, algorithms=ALGORITHMS, k_range=range(2, 9), n_null=None,
+                     n_rounds=None, seed: int = SEED, cons_algo: str = "kmeans",
+                     null=None, n_jobs: int = 1):
+    """Return (per-k table, calibrated table). None means: use the literature default."""
+    n_null = value("n_null") if n_null is None else n_null
+    n_rounds = value("n_rounds") if n_rounds is None else n_rounds
+    null = value("null_model") if null is None else null
+    cal = calibrated_sweep(X, algorithms, k_range, n_null=n_null, seed=seed,
+                           null=null, n_jobs=n_jobs)
     stab = stability_sweep(X, algorithms, k_range, n_rounds=n_rounds, seed=seed)
     zcols = [c + "_z" for c in INDEX_COLS]
     prof = cal.groupby("k")[zcols].mean()
@@ -22,7 +31,7 @@ def evidence_profile(X, algorithms=ALGORITHMS, k_range=range(2, 9), n_null: int 
     pacs, agrees = [], []
     for k in prof.index:
         _, C = consensus(cons_algo, X, int(k), n_rounds=n_rounds, seed=seed)
-        pacs.append(pac(C))
+        pacs.append(pac(C, value("pac_low"), value("pac_high")))
         if len(algorithms) > 1:
             M = agreement(X, int(k), algorithms, seed).to_numpy()
             agrees.append(M[np.triu_indices_from(M, k=1)].mean())
@@ -33,36 +42,75 @@ def evidence_profile(X, algorithms=ALGORITHMS, k_range=range(2, 9), n_null: int 
     return prof.reset_index(), cal
 
 
-def decide(prof: pd.DataFrame, **overrides) -> tuple[str, str]:
-    """Return (verdict, reason) from the per-k table. Thresholds can be overridden."""
+def criteria(prof: pd.DataFrame, **overrides) -> pd.DataFrame:
+    """For each k: does it pass the index, stability and agreement criteria?"""
     p = {**DEFAULTS, **overrides}
     zcols = [c for c in prof.columns if c.endswith("_z")]
-    n_beating = (prof[zcols] > p["z"]).sum(axis=1)
-    p_idx = n_beating >= p["min_indices"]
-    if not (n_beating > 0).any():
-        return ("No evidence of clusters",
-                f"No index beats the null data (z > {p['z']}) at any k.")
-    p_stab = prof["stability"] >= p["stability"]
-    p_pac = prof["pac"] <= p["pac"]
+    out = pd.DataFrame({"k": prof["k"].astype(int).to_numpy()})
+    out["indices"] = ((prof[zcols] > p["z"]).sum(axis=1) >= p["min_indices"]).to_numpy()
+    out["stability"] = (prof["stability"] >= p["stability"]).to_numpy()
     # with one algorithm there is nothing to compare, so agreement is not required
-    p_agr = (prof["agreement"] >= p["agreement"]) | prof["agreement"].isna()
-    passing = prof[p_idx & p_stab & p_pac & p_agr]["k"].astype(int).tolist()
+    out["agreement"] = ((prof["agreement"] >= p["agreement"]) | prof["agreement"].isna()).to_numpy()
+    out["passes"] = out[["indices", "stability", "agreement"]].all(axis=1).astype(bool)
+    return out
+
+
+def passing_k(prof: pd.DataFrame, **overrides) -> list[int]:
+    crit = criteria(prof, **overrides)
+    return crit.loc[crit["passes"], "k"].tolist()
+
+
+def summarize(prof: pd.DataFrame, **overrides) -> dict:
+    """Verdict, reason, best-supported k and the other acceptable k.
+
+    PAC is not a pass/fail criterion (the literature gives no cutoff): among the k that pass,
+    the one with the lowest PAC is preferred (Senbabaoglu et al. 2014). The structure is called
+    clear only if that k is unique and is also favoured by most indices.
+    """
+    p = {**DEFAULTS, **overrides}
+    zcols = [c for c in prof.columns if c.endswith("_z")]
+    if not (prof[zcols] > p["z"]).to_numpy().any():
+        return {"verdict": "No evidence of clusters", "best_k": None, "candidates": [],
+                "reason": f"No index beats the null data (z > {p['z']}) at any k."}
+    crit = criteria(prof, **overrides)
+    passing = crit.loc[crit["passes"], "k"].tolist()
+    if not passing:
+        detail = []
+        for _, row in crit.iterrows():
+            failed = [n for n in ("indices", "stability", "agreement") if not row[n]]
+            if len(failed) <= 1:
+                detail.append(f"k={int(row['k'])} fails only {failed[0]}")
+        msg = "Indices beat the null but no k passes every criterion."
+        if detail:
+            msg += " Closest: " + "; ".join(detail) + "."
+        return {"verdict": "Weak or ambiguous structure", "reason": msg,
+                "best_k": None, "candidates": []}
+    sub = prof[prof["k"].isin(passing)].sort_values("pac")
+    best = int(sub["k"].iloc[0])
+    pac_unique = len(sub) == 1 or sub["pac"].iloc[0] < sub["pac"].iloc[1]
+    votes = {}
+    for c in zcols:
+        try:
+            votes[c[:-2]] = int(prof.loc[prof[c].idxmax(), "k"])
+        except ValueError:      # column has no valid values
+            pass
+    top_k, top_n = Counter(votes.values()).most_common(1)[0] if votes else (None, 0)
+    index_k = top_k if top_n >= p["min_indices"] else None
     if len(passing) == 1:
-        return ("Clear structure",
-                f"k = {passing[0]} beats the null on at least {p['min_indices']} indices "
-                f"and is stable, unambiguous and consistent across algorithms.")
-    if len(passing) > 1:
-        return ("Weak or ambiguous structure",
-                f"Several k pass every criterion: {passing}. The data does not pick one.")
-    detail = []
-    for k, row in prof.set_index("k").iterrows():
-        failed = [name for name, ok in (("indices", p_idx[prof["k"] == k].iloc[0]),
-                                        ("stability", p_stab[prof["k"] == k].iloc[0]),
-                                        ("PAC", p_pac[prof["k"] == k].iloc[0]),
-                                        ("agreement", p_agr[prof["k"] == k].iloc[0])) if not ok]
-        if len(failed) <= 1:
-            detail.append(f"k={int(k)} fails only {failed[0] if failed else 'nothing'}")
-    msg = "Indices beat the null but no k passes every criterion."
-    if detail:
-        msg += " Closest: " + "; ".join(detail) + "."
-    return ("Weak or ambiguous structure", msg)
+        return {"verdict": "Clear structure", "best_k": best, "candidates": passing,
+                "reason": f"k = {best} is the only k that beats the null on at least "
+                          f"{p['min_indices']} indices and is stable and consistent across algorithms."}
+    if pac_unique and index_k == best:
+        others = [k for k in passing if k != best]
+        return {"verdict": "Clear structure", "best_k": best, "candidates": passing,
+                "reason": f"k = {best} has the lowest PAC among the k that pass every criterion "
+                          f"and is favoured by most indices. Also acceptable: {others}."}
+    return {"verdict": "Weak or ambiguous structure", "best_k": best, "candidates": passing,
+            "reason": f"Several k pass every criterion: {passing}. Lowest PAC: k = {best}. "
+                      "Index favourites: " + ", ".join(f"{n} -> {k}" for n, k in votes.items()) + "."}
+
+
+def decide(prof: pd.DataFrame, **overrides) -> tuple[str, str]:
+    """Return (verdict, reason). Thresholds can be overridden."""
+    s = summarize(prof, **overrides)
+    return s["verdict"], s["reason"]

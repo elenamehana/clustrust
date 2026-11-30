@@ -16,7 +16,9 @@ from clustrust.io.export import build_config, script_text
 from clustrust.core.agreement import agreement
 from clustrust.core.tendency import hopkins, tendency_check
 from clustrust.core.profiles import cluster_profiles
-from clustrust.core.evidence import evidence_profile, decide
+from clustrust.core.evidence import evidence_profile, decide, passing_k, summarize
+from clustrust.core.null import uniform_pca_null
+from clustrust.core.defaults import DEFAULTS, PRESETS, value
 
 @pytest.fixture
 def easy_data():
@@ -182,3 +184,76 @@ def test_decide_names_the_closest_k_when_none_passes():
     v, reason = decide(prof)
     assert v == "Weak or ambiguous structure"
     assert "k=3 fails only stability" in reason
+    
+def test_passing_k_lists_k_that_pass():
+    prof = pd.DataFrame(
+        [[2, 5, 5, 5, 0.5, 0.5, 0.5], [3, 10, 10, 10, 0.95, 0.05, 0.9]],
+        columns=["k", "silhouette_z", "calinski_harabasz_z", "davies_bouldin_z",
+                 "stability", "pac", "agreement"])
+    assert passing_k(prof) == [3]
+    
+import pytest
+
+def test_pac_by_hand():
+    C = np.array([[1.0, 0.05, 0.5],
+                  [0.05, 1.0, 0.95],
+                  [0.5, 0.95, 1.0]])
+    # pairs are 0.05, 0.5 and 0.95: only 0.5 lies strictly between 0.1 and 0.9
+    assert pac(C) == pytest.approx(1 / 3)
+
+
+def test_point_confidence_by_hand():
+    C = np.array([[1.0, 0.05, 0.2],
+                  [0.05, 1.0, 0.1],
+                  [0.2, 0.1, 1.0]])
+    conf = point_confidence(C, np.array([0, 0, 1]))
+    assert conf[0] == pytest.approx(0.05) and conf[1] == pytest.approx(0.05)
+    assert np.isnan(conf[2])      # one-point cluster
+    
+def test_every_default_has_a_kind_and_source():
+    for d in DEFAULTS.values():
+        assert d["kind"] in {"literature", "convention", "ours"}
+        assert d["source"]
+    assert value("subsample_fraction") == 0.8
+    assert DEFAULTS["subsample_fraction"]["kind"] == "literature"
+    assert DEFAULTS["subsample_fraction"]["note"]
+    assert PRESETS["literature"]["n_rounds"] == 100
+
+
+def test_uniform_pca_null_keeps_shape_and_is_new_data():
+    X = np.random.default_rng(0).normal(size=(100, 3))
+    N = uniform_pca_null(X, np.random.default_rng(1))
+    assert N.shape == X.shape and not np.allclose(N, X)
+
+
+def test_calibrated_sweep_with_both_nulls(easy_data):
+    cal = calibrated_sweep(easy_data, algorithms=("kmeans",), k_range=range(2, 4),
+                           n_null=3, null="both")
+    assert len(cal) == 2 and "silhouette_z" in cal.columns
+
+
+def test_calibrated_sweep_rejects_unknown_null(easy_data):
+    with pytest.raises(ValueError):
+        calibrated_sweep(easy_data, algorithms=("kmeans",), k_range=range(2, 4),
+                         n_null=2, null="nonsense")
+
+
+def test_decide_ambiguous_when_lowest_pac_is_not_the_index_favourite():
+    prof = _prof([[3, 10, 10, 10, 0.95, 0.02, 0.9],
+                  [4, 9, 9, 20, 0.95, 0.01, 0.9]])      # lowest PAC, but only one index favours it
+    assert decide(prof)[0] == "Weak or ambiguous structure"
+
+
+def test_decide_clear_when_lowest_pac_and_index_majority_agree():
+    prof = _prof([[3, 10, 10, 10, 0.95, 0.02, 0.9],
+                  [4, 12, 12, 9, 0.95, 0.01, 0.9]])
+    s = summarize(prof)
+    assert s["verdict"] == "Clear structure" and s["best_k"] == 4
+
+
+def test_prepare_log1p_transforms_and_rejects_negatives():
+    df = pd.DataFrame({"a": [0.0, 10.0, 1000.0], "b": [1.0, 2.0, 3.0]})
+    X, _ = prepare(df, scale="none", log1p=True)
+    assert X[2, 0] == pytest.approx(np.log1p(1000.0))
+    with pytest.raises(ValueError):
+        prepare(pd.DataFrame({"a": [-1.0, 2.0]}), log1p=True)

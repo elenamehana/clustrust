@@ -4,10 +4,10 @@ import pandas as pd
 from sklearn.metrics import adjusted_rand_score
 
 from clustrust.core.algorithms import get_labels, SEED
-
+from clustrust.core.defaults import value
 
 def stability(name: str, X: np.ndarray, k: int, n_rounds: int = 20,
-              frac: float = 0.8, seed: int = SEED) -> tuple[float, float]:
+              frac: float = value("subsample_fraction"), seed: int = SEED) -> tuple[float, float]:
     """Average agreement (ARI) between the full clustering and subsample clusterings.
 
     Returns (mean, standard deviation). Close to 1 means very stable.
@@ -22,7 +22,7 @@ def stability(name: str, X: np.ndarray, k: int, n_rounds: int = 20,
     return float(np.mean(scores)), float(np.std(scores))
 
 def cluster_jaccard(name: str, X: np.ndarray, k: int, n_rounds: int = 50,
-                    frac: float = 0.8, seed: int = SEED,
+                    frac: float = value("subsample_fraction"), seed: int = SEED,
                     threshold: float = 0.5) -> pd.DataFrame:
     """Cluster-wise stability. For each cluster of the full-data solution, the best-matching
     Jaccard similarity in each resample, averaged. At or below threshold = 'dissolved'."""

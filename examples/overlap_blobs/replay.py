@@ -9,7 +9,7 @@ SEED = 42
 ALGORITHMS = ['kmeans', 'agglomerative', 'gmm']
 K_RANGE = range(2, 8 + 1)
 
-df = load_csv("overlap_blobs.csv")
+df = load_csv('overlap_blobs.csv')
 X, columns = prepare(df, scale='standard')
 print("Columns used:", columns, "| rows:", len(X))
 

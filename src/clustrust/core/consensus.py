@@ -4,10 +4,10 @@ from scipy.cluster.hierarchy import linkage, fcluster
 from scipy.spatial.distance import squareform
 
 from clustrust.core.algorithms import get_labels, SEED
-
+from clustrust.core.defaults import value
 
 def consensus(name: str, X: np.ndarray, k: int, n_rounds: int = 50,
-              frac: float = 0.8, seed: int = SEED) -> tuple[np.ndarray, np.ndarray]:
+              frac: float = value("subsample_fraction"), seed: int = SEED) -> tuple[np.ndarray, np.ndarray]:
     """Return (consensus labels, co-association matrix).
 
     The matrix entry (i, j) is the fraction of resamples, among those that

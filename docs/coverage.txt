@@ -1,0 +1,34 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-7.4.4, pluggy-1.7.0
+rootdir: C:\Users\ABM\Documents\clustrust
+plugins: anyio-4.2.0, cov-7.1.0
+collected 25 items
+
+tests\test_core.py .........................                             [100%]
+
+============================== warnings summary ===============================
+tests/test_core.py: 338 warnings
+  C:\Users\ABM\anaconda3\Lib\site-packages\sklearn\cluster\_kmeans.py:1446: UserWarning: KMeans is known to have a memory leak on Windows with MKL, when there are less chunks than available threads. You can avoid it by setting the environment variable OMP_NUM_THREADS=1.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.4-final-0 _______________
+
+Name                               Stmts   Miss  Cover   Missing
+----------------------------------------------------------------
+src\clustrust\core\__init__.py         0      0   100%
+src\clustrust\core\agreement.py       11      0   100%
+src\clustrust\core\algorithms.py      13      0   100%
+src\clustrust\core\calibrate.py       29      1    97%   46
+src\clustrust\core\consensus.py       32      1    97%   48
+src\clustrust\core\evidence.py        49      1    98%   30
+src\clustrust\core\indices.py          4      0   100%
+src\clustrust\core\null.py             5      0   100%
+src\clustrust\core\profiles.py        10      0   100%
+src\clustrust\core\runner.py          18      0   100%
+src\clustrust\core\stability.py       33      0   100%
+src\clustrust\core\tendency.py        28      2    93%   35-36
+----------------------------------------------------------------
+TOTAL                                232      5    98%
+================ 25 passed, 338 warnings in 277.42s (0:04:37) =================

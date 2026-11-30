@@ -6,8 +6,8 @@ It runs several algorithms, scores them with validity indices, tests stability b
 resampling, and compares everything against structureless data, so the honest
 answer can be "no evidence of clusters".
 
-![No clusters found](docs/verdict_noise.png)
-![Ambiguous structure](docs/verdict_blobs.png)
+![No clusters found](paper/figures/verdict_noise.png)
+![Ambiguous structure](paper/figures/verdict_blobs.png)
 
 ## Install
 

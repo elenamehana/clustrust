@@ -30,7 +30,7 @@ def numeric_frame(df: pd.DataFrame, missing: str = "drop", columns=None) -> pd.D
 
 
 def prepare(df: pd.DataFrame, scale="standard", missing: str = "drop",
-            pca=None, columns=None) -> tuple[np.ndarray, list[str]]:
+            pca=None, columns=None, log1p=False) -> tuple[np.ndarray, list[str]]:
     """Return (data array, column names) ready for clustering.
 
     scale: "standard", "robust", "minmax", "none" (True/False also accepted).
@@ -43,6 +43,10 @@ def prepare(df: pd.DataFrame, scale="standard", missing: str = "drop",
     num = numeric_frame(df, missing, columns)
     X = num.to_numpy(dtype=float)
     names = list(num.columns)
+    if log1p:
+        if (X < 0).any():
+            raise ValueError("log1p needs non-negative values; this file has negative numbers.")
+        X = np.log1p(X)
     if scale != "none":
         if scale not in SCALERS:
             raise ValueError(f"Unknown scaler: {scale}")
