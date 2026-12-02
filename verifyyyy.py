@@ -35,3 +35,6 @@ print(decide(prof))
 
 
 """
+import numpy as np, pandas as pd
+pd.DataFrame(np.random.default_rng(1).uniform(size=(500, 3)),
+             columns=["x1", "x2", "x3"]).to_csv("examples/noise_uniform/noise_uniform.csv", index=False)

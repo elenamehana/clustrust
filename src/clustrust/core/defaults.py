@@ -7,7 +7,10 @@ Every value can be changed by the user. 'note' holds the reasoning behind a choi
 """
 DEFAULTS = {
     "hopkins_tendency": {"value": 0.75, "kind": "literature",
-                         "source": "Lawson & Jurs 1990 (H > 0.75: clustering tendency, 90% confidence)"},
+                         "source": "Lawson & Jurs 1990 (H > 0.75: clustering tendency, 90% confidence)", 
+                         "note": "The 0.75 rule assumes a uniform baseline. On Gaussian noise H was 0.78, "
+                         "so ClusTrust also requires H to beat structureless data with the same "
+                         "means and correlations."},
     "jaccard_dissolved": {"value": 0.50, "kind": "literature",
                           "source": "Hennig 2008; fpc clusterboot default"},
     "jaccard_stable": {"value": 0.75, "kind": "literature",
@@ -41,7 +44,16 @@ DEFAULTS = {
                 "(fpc's default scheme is the bootstrap). A larger fraction keeps more points of small "
                 "clusters in every resample, so they are less likely to be lost by chance; the cost is "
                 "that resamples overlap more, so stability values are somewhat higher.",
-    },
+    },"jaccard_unstable": {
+  "value": 0.60,
+  "kind": "literature",
+  "source": "Hennig 2008 / fpc & clustrd documentation: below 0.6 should not be trusted"
+},
+"jaccard_highly_stable": {
+  "value": 0.85,
+  "kind": "literature",
+  "source": "Hennig 2008 / fpc & clustrd documentation: 0.85 or more is highly stable"
+}, 
 }
 
 PRESETS = {

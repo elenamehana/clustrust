@@ -18,3 +18,6 @@ exported_session/
 # Editor settings
 .spyproject/
 .vscode/
+
+# Raw data files
+examples/gene_expression/raw/

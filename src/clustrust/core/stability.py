@@ -23,11 +23,11 @@ def stability(name: str, X: np.ndarray, k: int, n_rounds: int = 20,
 
 def cluster_jaccard(name: str, X: np.ndarray, k: int, n_rounds: int = 50,
                     frac: float = value("subsample_fraction"), seed: int = SEED,
-                    threshold: float = 0.5) -> pd.DataFrame:
+                    threshold: float = 0.5, reference = None) -> pd.DataFrame:
     """Cluster-wise stability. For each cluster of the full-data solution, the best-matching
     Jaccard similarity in each resample, averaged. At or below threshold = 'dissolved'."""
     rng = np.random.default_rng(seed)
-    ref = get_labels(name, X, k, seed)
+    ref = get_labels(name, X, k, seed) if reference is None else np.asarray(reference)
     ids = np.unique(ref)
     totals = np.zeros(len(ids))
     for _ in range(n_rounds):
@@ -48,3 +48,15 @@ def cluster_jaccard(name: str, X: np.ndarray, k: int, n_rounds: int = 50,
                          "size": [int((ref == c).sum()) for c in ids],
                          "mean_jaccard": mean,
                          "dissolved": mean <= threshold})
+
+def jaccard_band(x: float) -> str:
+    """Hennig-style reading of a cluster's mean Jaccard stability."""
+    if x <= value("jaccard_dissolved"):
+        return "dissolved"
+    if x < value("jaccard_unstable"):
+        return "unstable"
+    if x < value("jaccard_stable"):
+        return "pattern only"
+    if x < value("jaccard_highly_stable"):
+        return "stable"
+    return "highly stable"

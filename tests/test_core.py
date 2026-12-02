@@ -1,18 +1,18 @@
 import numpy as np
 import pandas as pd
-import pytest
+import pytest, json
 from sklearn.datasets import make_blobs
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import adjusted_rand_score
 
 from clustrust.core.algorithms import get_labels
-from clustrust.core.indices import score
-from clustrust.core.stability import stability, cluster_jaccard
+from clustrust.core.indices import score, silhouette_band
+from clustrust.core.stability import stability, cluster_jaccard, jaccard_band
 from clustrust.io.loaders import numeric_frame, prepare
 from clustrust.core.runner import sweep, stability_sweep
 from clustrust.core.consensus import consensus, pac, point_confidence
 from clustrust.core.calibrate import calibrated_sweep, verdict
-from clustrust.io.export import build_config, script_text
+from clustrust.io.export import build_config, script_text, save_json
 from clustrust.core.agreement import agreement
 from clustrust.core.tendency import hopkins, tendency_check
 from clustrust.core.profiles import cluster_profiles
@@ -257,3 +257,36 @@ def test_prepare_log1p_transforms_and_rejects_negatives():
     assert X[2, 0] == pytest.approx(np.log1p(1000.0))
     with pytest.raises(ValueError):
         prepare(pd.DataFrame({"a": [-1.0, 2.0]}), log1p=True)
+        
+def test_bands():
+    assert silhouette_band(0.8) == "strong" and silhouette_band(0.3) == "weak"
+    assert silhouette_band(0.1) == "none"
+    assert jaccard_band(0.4) == "dissolved" and jaccard_band(0.55) == "unstable"
+    assert jaccard_band(0.7) == "pattern only" and jaccard_band(0.8) == "stable"
+    assert jaccard_band(0.9) == "highly stable"
+
+
+def test_cluster_jaccard_accepts_reference_labels(easy_data):
+    ref = get_labels("kmeans", easy_data, 4)
+    res = cluster_jaccard("kmeans", easy_data, 4, n_rounds=5, reference=ref)
+    assert len(res) == 4 and (res["mean_jaccard"] > 0.9).all()
+
+
+def test_replay_script_uses_evidence_profile():
+    cfg = build_config("data.csv", ["x1"], "robust", ["kmeans"], 2, 6, 42, 10, "kmeans", 4,
+                       missing="median", pca=2, log1p=True, n_rounds=20, null="both",
+                       thresholds={"z": 2.5, "min_indices": 2, "stability": 0.8, "agreement": 0.8})
+    text = script_text(cfg)
+    compile(text, "replay.py", "exec")
+    for needle in ("evidence_profile", "summarize", "log1p=True", "both", "2.5", "pca=2"):
+        assert needle in text
+
+
+def test_save_json_records_parameter_sources(tmp_path):
+    cfg = build_config("data.csv", ["x1"], "standard", ["kmeans"], 2, 6, 42, 10, "kmeans", 4)
+    path = tmp_path / "session.json"
+    save_json(cfg, str(path), {"verdict": "No evidence of clusters", "reason": "r",
+                               "best_k": None, "candidates": []})
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["parameters"]["stability"]["source"]
+    assert data["verdict"]["label"] == "No evidence of clusters"

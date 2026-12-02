@@ -1,0 +1,6 @@
+scenario,seed,k_true,sil_k,ch_k,db_k,vote_k,verdict,best_k,passing,n_null,n_rounds,null,seconds
+noise_gaussian,1000,,2,2,2,2,No evidence of clusters,,,20,20,gaussian,219.4
+noise_uniform,1000,,6,6,6,6,Weak or ambiguous structure,,,20,20,gaussian,229.1
+blobs_separated,1000,4.0,3,4,3,3,Weak or ambiguous structure,2.0,2;3;4;5,20,20,gaussian,214.6
+blobs_overlap,1000,4.0,3,3,3,3,Weak or ambiguous structure,2.0,2;3;4,20,20,gaussian,219.4
+moons,1000,2,2,6,6,6,Weak or ambiguous structure,,,20,20,gaussian,225.0
