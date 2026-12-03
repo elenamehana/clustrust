@@ -34,13 +34,14 @@ prof.round(3).to_csv("examples/noise/evidence_profile.csv", index=False)
 print(decide(prof))
 
 
-
-import numpy as np, pandas as pd
-pd.DataFrame(np.random.default_rng(1).uniform(size=(500, 3)),
-             columns=["x1", "x2", "x3"]).to_csv("examples/noise_uniform/noise_uniform.csv", index=False)
-"""
 import pandas as pd
 df = pd.read_csv("benchmarks/benchmark_run1_raw.csv")
 df["correct"] = df["best_k"] == df["k_true"]
 print(df.groupby(["scenario", "verdict"]).agg(n=("seed", "size"), best_k_correct=("correct", "sum")))
 print(df.groupby("scenario")["best_k"].value_counts().unstack(fill_value=0))
+
+import numpy as np, pandas as pd
+pd.DataFrame(np.random.default_rng(1).uniform(size=(500, 3)),
+             columns=["x1", "x2", "x3"]).to_csv("examples/noise_uniform/noise_uniform.csv", index=False)
+
+"""

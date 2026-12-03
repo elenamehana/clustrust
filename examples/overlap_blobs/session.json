@@ -1,5 +1,5 @@
 {
-  "created": "2026-11-27T18:04:42",
+  "created": "2026-12-04T01:03:36",
   "settings": {
     "csv_path": "overlap_blobs.csv",
     "columns": [
@@ -7,6 +7,9 @@
       "x2"
     ],
     "scale": "standard",
+    "missing": "drop",
+    "pca": null,
+    "log1p": false,
     "algorithms": [
       "kmeans",
       "agglomerative",
@@ -15,9 +18,68 @@
     "k_min": 2,
     "k_max": 8,
     "seed": 42,
-    "n_null": 10,
+    "n_null": 100,
+    "n_rounds": 100,
+    "null": "both",
+    "thresholds": {
+      "z": 2.0,
+      "min_indices": 2,
+      "stability": 0.8,
+      "agreement": 0.8
+    },
+    "preset": "literature",
     "consensus_algorithm": "kmeans",
     "consensus_k": 4
+  },
+  "parameters": {
+    "z": {
+      "used": 2.0,
+      "default": 2.0,
+      "kind": "convention",
+      "source": "Two standard deviations; no clustering-specific value exists"
+    },
+    "min_indices": {
+      "used": 2,
+      "default": 2,
+      "kind": "literature",
+      "source": "Majority rule across indices, as in NbClust (Charrad et al. 2014; verify)"
+    },
+    "stability": {
+      "used": 0.8,
+      "default": 0.8,
+      "kind": "literature",
+      "source": "Steinley 2004 'good' band, applied to agreement between resamples by analogy"
+    },
+    "agreement": {
+      "used": 0.8,
+      "default": 0.8,
+      "kind": "literature",
+      "source": "Steinley 2004 'good' band, applied to agreement between algorithms by analogy"
+    },
+    "n_rounds": {
+      "used": 100,
+      "default": 100,
+      "kind": "literature",
+      "source": "Hennig 2007; fpc clusterboot default B = 100"
+    },
+    "n_null": {
+      "used": 100,
+      "default": 100,
+      "kind": "literature",
+      "source": "clusGap default B = 100 (Tibshirani, Walther & Hastie 2001)"
+    },
+    "null": {
+      "used": "both",
+      "default": "both",
+      "kind": "ours",
+      "source": "Gaussian null: Senbabaoglu et al. 2014, SigClust (Liu et al. 2008); uniform-over-principal-components null: Tibshirani et al. 2001"
+    },
+    "subsample_fraction": {
+      "used": 0.8,
+      "default": 0.8,
+      "kind": "literature",
+      "source": "Ben-Hur, Elisseeff & Guyon 2002 (fraction not much smaller than 1); Wilkerson & Hayes 2010 (ConsensusClusterPlus default pItem = 0.8)"
+    }
   },
   "environment": {
     "python": "3.12.4",
@@ -28,11 +90,19 @@
       "scikit-learn": "1.4.2",
       "scipy": "1.13.1",
       "matplotlib": "3.8.4",
+      "joblib": "1.4.2",
+      "diptest": "0.12.0",
       "clustrust": "0.1.0"
     }
   },
   "verdict": {
     "label": "Weak or ambiguous structure",
-    "reason": "Indices beat the null but disagree on k: silhouette -> 3, calinski_harabasz -> 4, davies_bouldin -> 3"
+    "reason": "Several k pass every criterion: [3, 4, 5]. Lowest PAC: k = 4. Index favourites: silhouette -> 3, calinski_harabasz -> 3, davies_bouldin -> 3.",
+    "best_k": 4,
+    "candidates": [
+      3,
+      4,
+      5
+    ]
   }
 }

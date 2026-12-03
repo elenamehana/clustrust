@@ -1,0 +1,4 @@
+cluster,size,mean_jaccard,dissolved
+0,168,0.8972955349144321,False
+1,169,0.8901696698813869,False
+2,163,0.891448185762596,False
