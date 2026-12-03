@@ -1,0 +1,6 @@
+scenario,datasets,true k,single indices claim clusters,ClusTrust claims clusters,ClusTrust says clear,median seconds per dataset,silhouette: correct k,calinski_harabasz: correct k,davies_bouldin: correct k,majority vote: correct k,ClusTrust best k correct,true k among passing k,mean number of passing k
+noise_gaussian,10,none,10/10 (0.72-1.00),0/10 (-0.00-0.28),0/10 (-0.00-0.28),189.0,,,,,,,
+noise_uniform,10,none,10/10 (0.72-1.00),10/10 (0.72-1.00),0/10 (-0.00-0.28),189.05,,,,,,,
+blobs_separated,10,4,10/10 (0.72-1.00),10/10 (0.72-1.00),1/10 (0.02-0.40),185.75,6/10 (0.31-0.83),9/10 (0.60-0.98),5/10 (0.24-0.76),6/10 (0.31-0.83),1/10 (0.02-0.40),10/10 (0.72-1.00),3.8
+blobs_overlap,10,4,10/10 (0.72-1.00),10/10 (0.72-1.00),6/10 (0.31-0.83),186.45,2/10 (0.06-0.51),6/10 (0.31-0.83),1/10 (0.02-0.40),2/10 (0.06-0.51),3/10 (0.11-0.60),5/10 (0.24-0.76),2.3
+moons,10,2,10/10 (0.72-1.00),10/10 (0.72-1.00),3/10 (0.11-0.60),185.75,8/10 (0.49-0.94),0/10 (-0.00-0.28),0/10 (-0.00-0.28),1/10 (0.02-0.40),3/10 (0.11-0.60),3/10 (0.11-0.60),0.3

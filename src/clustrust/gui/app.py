@@ -170,23 +170,30 @@ class App(tk.Tk):
         
     def _build_data_box(self, parent):
         box = ttk.LabelFrame(parent, text="1. Data", padding=6)
-        self.data_box = box
         box.pack(fill="x")
-        ttk.Button(box, text="Load CSV", command=self.load_file).grid(row=0, column=0, padx=4)
-        self.file_label = ttk.Label(box, text="No file loaded")
-        self.file_label.grid(row=0, column=1, columnspan=12, sticky="w")
+        self.data_box = box
+        top_row = ttk.Frame(box)
+        top_row.pack(fill="x")
+        ttk.Button(top_row, text="Load CSV", command=self.load_file).pack(side="left", padx=4)
+        self.file_label = ttk.Label(top_row, text="No file loaded", wraplength=1000,
+                                    justify="left")
+        self.file_label.pack(side="left", padx=8, fill="x", expand=True)
 
+        opts = ttk.Frame(box)
+        opts.pack(fill="x", pady=(4, 0))
         self.scale_var = tk.StringVar(value="standard")
         self.missing_var = tk.StringVar(value="drop")
         self.pca_var = tk.IntVar(value=0)
         self.log1p_var = tk.BooleanVar(value=False)
-        cb_scale = self._combo(box, "Scaling", self.scale_var,
-                               ["standard", "robust", "minmax", "none"], 1, 0)
-        cb_missing = self._combo(box, "Missing values", self.missing_var, ["drop", "median"], 1, 2, 8)
-        sp_pca = self._spin(box, "PCA components (0 = off)", self.pca_var, 0, 50, 1, 4, width=4)
-        ck_log = ttk.Checkbutton(box, text="log(1 + x) first", variable=self.log1p_var)
-        ck_log.grid(row=1, column=6, padx=8)
-        ttk.Button(box, text="Apply to data", command=self.apply_prep).grid(row=1, column=7, padx=8)
+        cb_scale = self._combo(opts, "Scaling", self.scale_var,
+                               ["standard", "robust", "minmax", "none"], 0, 0)
+        cb_missing = self._combo(opts, "Missing values", self.missing_var,
+                                 ["drop", "median"], 0, 2, 8)
+        sp_pca = self._spin(opts, "PCA components (0 = off)", self.pca_var, 0, 50, 0, 4, width=4)
+        ck_log = ttk.Checkbutton(opts, text="log(1 + x) first", variable=self.log1p_var)
+        ck_log.grid(row=0, column=6, padx=8)
+        ttk.Button(opts, text="Apply to data", command=self.apply_prep).grid(
+            row=0, column=7, padx=8)
 
         self._tip(cb_scale, "Standard: mean 0, spread 1. Robust: uses the median, less sensitive to "
                             "outliers. MinMax: squeezes every column to 0-1.")
@@ -195,7 +202,7 @@ class App(tk.Tk):
         self._tip(sp_pca, "Reduces the data to this many components before clustering. 0 = no reduction.")
         self._tip(ck_log, "Applies log(1 + x) to every column first. Useful for skewed, non-negative "
                           "data such as spending.")
-
+        
     def _build_settings_box(self, parent):
         box = ttk.LabelFrame(parent, text="2. Settings", padding=6)
         self.settings_box = box
@@ -366,9 +373,11 @@ class App(tk.Tk):
         self.X, self.cols = X, cols
 
     def _show_data_label(self):
+        cols = list(self.cols)
+        shown = ", ".join(cols[:8]) + (f", ... (+{len(cols) - 8} more)" if len(cols) > 8 else "")
         self.file_label.config(text=f"{self.csv_path}  |  {self.X.shape[0]} rows, "
-                                    f"columns used: {', '.join(self.cols)}")
-
+                                    f"{len(cols)} columns used: {shown}")
+        
     def apply_prep(self):
         if self.df is None:
             messagebox.showinfo("No data", "Load a CSV file first.")

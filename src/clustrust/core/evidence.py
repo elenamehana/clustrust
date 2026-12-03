@@ -85,7 +85,7 @@ def summarize(prof: pd.DataFrame, **overrides) -> dict:
             msg += " Closest: " + "; ".join(detail) + "."
         return {"verdict": "Weak or ambiguous structure", "reason": msg,
                 "best_k": None, "candidates": []}
-    sub = prof[prof["k"].isin(passing)].sort_values("pac")
+    sub = prof[prof["k"].isin(passing)].sort_values(["pac", "k"])
     best = int(sub["k"].iloc[0])
     pac_unique = len(sub) == 1 or sub["pac"].iloc[0] < sub["pac"].iloc[1]
     votes = {}

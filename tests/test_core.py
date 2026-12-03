@@ -290,3 +290,7 @@ def test_save_json_records_parameter_sources(tmp_path):
     data = json.loads(path.read_text(encoding="utf-8"))
     assert data["parameters"]["stability"]["source"]
     assert data["verdict"]["label"] == "No evidence of clusters"
+    
+def test_summarize_breaks_pac_ties_towards_the_smaller_k():
+    prof = _prof([[4, 10, 10, 10, 0.95, 0.0, 0.9], [3, 10, 10, 10, 0.95, 0.0, 0.9]])
+    assert summarize(prof)["best_k"] == 3

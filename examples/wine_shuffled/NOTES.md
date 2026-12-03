@@ -50,4 +50,4 @@
 ## 7. Run Configuration & Reproducibility
 - **Preset Used:** Literature run settings (`seed = 42`, algorithms = `kmeans, agglomerative, gmm`, $k \in [2, 8]$, `100` resamples, `100` null sets, `Null model = both`, `z cutoff = 2.0`, `Indices needed = 2`, `Stability min = 0.8`, `Agreement min = 0.8`, `Consensus algorithm = kmeans`, `Consensus k = 3`)
 - **Run Time:** `~3000 s` total (`8 s` indices, `868 s` stability)
-- **Replay Matched:** `[TODO: Yes / No — confirm whether re-running with seed = 42 reproduced identical results]`
+- **Replay Matched:** Yes — verified via `python replay.py` against the saved GUI run (`evidence_profile_gui.csv`), reproducing identical verdicts, metrics, and cluster outputs with `seed = 42`.
