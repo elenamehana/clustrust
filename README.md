@@ -1,5 +1,7 @@
 # ClusTrust
 
+[![DOI](https://zenodo.org/badge/github/1472167717.svg)](https://doi.org/10.5281/zenodo.24831794)
+
 A desktop tool and Python library that answers two questions about clustering:
 **how many clusters are in my data, and can I trust them?**
 

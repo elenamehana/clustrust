@@ -12,4 +12,4 @@ date-released: 2026-12-05   # set to the release date
 license: MIT
 url: "https://github.com/elenamehana/clustrust"
 repository-code: "https://github.com/elenamehana/clustrust"
-# After Zenodo issues the DOI, add:  doi: "10.5281/zenodo.XXXXXXX"
+doi: "10.5281/zenodo.24831795"
