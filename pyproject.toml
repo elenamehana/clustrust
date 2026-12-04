@@ -5,12 +5,42 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "clustrust"
 version = "0.1.0"
+description = "Null-calibrated desktop tool and library for judging how many clusters a dataset contains and whether they can be trusted"
+readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["numpy", "pandas", "scikit-learn", "matplotlib", "scipy"]
+license = { text = "MIT" }
+authors = [
+    { name = "Elena Mehana" },
+    { name = "Lynn Lichaa" },
+]
+keywords = ["clustering", "cluster validity", "stability", "consensus clustering",
+            "null calibration", "reproducibility"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = ["numpy", "pandas", "scikit-learn", "matplotlib", "scipy", "joblib"]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[project.urls]
+Homepage = "https://github.com/elenamehana/clustrust"
+Repository = "https://github.com/elenamehana/clustrust"
+Issues = "https://github.com/elenamehana/clustrust/issues"
+Changelog = "https://github.com/elenamehana/clustrust/blob/main/CHANGELOG.md"
+
+[project.gui-scripts]
+clustrust = "clustrust.gui.app:main"
 
 [project.optional-dependencies]
 full = ["diptest"]
 dev = ["pytest", "pytest-cov"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

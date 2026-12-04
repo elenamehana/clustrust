@@ -1,6 +1,0 @@
-scenario,datasets,silhouette: claims clusters,silhouette: correct k,calinski_harabasz: claims clusters,calinski_harabasz: correct k,davies_bouldin: claims clusters,davies_bouldin: correct k,majority_vote: claims clusters,majority_vote: correct k,clustrust: claims clusters,clustrust: true k among candidates,"clustrust: one candidate, correct",clustrust: mean candidates
-blobs_overlap,2,1.0,0.0,1.0,0.5,1.0,0.0,1.0,0.0,1.0,1.0,0.0,3.0
-blobs_separated,2,1.0,0.5,1.0,1.0,1.0,0.0,1.0,0.5,1.0,1.0,0.0,4.5
-moons,2,1.0,1.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0
-noise_gaussian,2,1.0,,1.0,,1.0,,1.0,,0.0,,,
-noise_uniform,2,1.0,,1.0,,1.0,,1.0,,1.0,,,

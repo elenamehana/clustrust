@@ -34,6 +34,12 @@ Input: CSV files (numeric columns are used).
 Requires Python 3.10 or later, with Tkinter available in your Python installation.
 
 ```
+pip install "clustrust[full]"
+```
+
+Or from source:
+
+```
 git clone https://github.com/elenamehana/clustrust.git
 cd clustrust
 pip install -e ".[full]"
@@ -98,7 +104,7 @@ listed in `src/clustrust/core/defaults.py` and recorded in every `session.json`.
 ## Worked examples
 
 The `examples/` folder holds the data, the exported session and the results for each case study.
-All use the literature preset (seed 42, k = 2 to 8, three algorithms) except the two early synthetic examples.
+All use the literature preset (seed 42, k = 2 to 8, three algorithms).
 
 | Example | Data | Verdict |
 | --- | --- | --- |
@@ -106,7 +112,9 @@ All use the literature preset (seed 42, k = 2 to 8, three algorithms) except the
 | `wholesale` | 440 customers, 6 spending variables (log-transformed) | Weak or ambiguous structure |
 | `gene_expression` | 801 tumours, 500 genes, PCA to 20 components | Weak or ambiguous (k = 3 to 8 all pass) |
 | `wine_shuffled` | Wine with every column permuted: structureless control | No evidence of clusters |
-| `noise`, `overlap_blobs` | Synthetic controls (early version, 10 null sets) | No evidence / weak or ambiguous |
+| `noise` | 500 points, 2 Gaussian variables, no groups | No evidence of clusters |
+| `noise_uniform` | 500 points, 3 uniform variables, no groups | No evidence of clusters |
+| `overlap_blobs` | 500 points, 4 overlapping true groups | Weak or ambiguous (k = 3, 4, 5 pass; best k = 4) |
 
 Each folder has a `replay.py` (run it inside the folder to reproduce the analysis),
 a `NOTES.md` where available, and a `DATA_LICENSE.md` with the source and licence.
@@ -115,7 +123,8 @@ Reference labels are used only after the analysis, to check the results
 
 The real datasets come from the UCI Machine Learning Repository under CC BY 4.0.
 Re-create them with `python examples/make_examples.py` (needs `pip install ucimlrepo`)
-and `python examples/make_gene_expression.py` (needs the manually downloaded TCGA archive).
+`python examples/make_gene_expression.py` (needs the manually downloaded TCGA archive)
+and `python examples/make_synthetic.py` (generates the three synthetic examples).
 
 ## Benchmarks
 
