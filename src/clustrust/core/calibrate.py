@@ -54,7 +54,10 @@ def calibrated_sweep(X, algorithms=ALGORITHMS, k_range=range(2, 9), n_null: int 
 
 
 def verdict(cal: pd.DataFrame, threshold: float = 2.0) -> tuple[str, str]:
-    """Indices-only verdict from the calibrated table (older version, kept for now)."""
+    """Indices-only verdict from the calibrated table (older version).
+    It didn't use stability, PAC, or agreement. The current one is found in
+    evidence.summarize and decide which is used in this software.
+    """
     zcols = [c + "_z" for c in INDEX_COLS]
     by_k = cal.groupby("k")[zcols].mean()
     beating = by_k > threshold
