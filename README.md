@@ -153,7 +153,7 @@ pip install -e ".[full,dev]"
 pytest
 ```
 
-Continuous integration runs the tests on Windows and Linux with Python 3.10 and 3.12.
+Continuous integration runs the tests on Windows, Linux, and macOS with Python 3.10 and 3.12.
 
 ## License and citation
 

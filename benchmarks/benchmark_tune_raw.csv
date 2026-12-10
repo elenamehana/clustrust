@@ -1,0 +1,337 @@
+scenario,seed,k_true,sil_k,ch_k,db_k,vote_k,verdict,best_k,passing,n_null,n_rounds,null,seconds
+noise_gaussian,1000,,2,2,2,2,No evidence of clusters,,,20,20,both,352.3
+noise_gaussian,1001,,2,2,2,2,No evidence of clusters,,,20,20,both,354.1
+noise_gaussian,1002,,2,6,3,2,No evidence of clusters,,,20,20,both,350.2
+noise_gaussian,1003,,2,2,5,2,No evidence of clusters,,,20,20,both,352.4
+noise_gaussian,1004,,2,2,4,2,No evidence of clusters,,,20,20,both,357.5
+noise_gaussian,1005,,2,2,4,2,No evidence of clusters,,,20,20,both,357.6
+noise_gaussian,1006,,3,3,6,3,No evidence of clusters,,,20,20,both,355.5
+noise_gaussian,1007,,2,2,4,2,No evidence of clusters,,,20,20,both,356.5
+noise_gaussian,1008,,2,2,5,2,No evidence of clusters,,,20,20,both,358.8
+noise_gaussian,1009,,2,2,2,2,No evidence of clusters,,,20,20,both,359.5
+noise_gaussian,1010,,2,2,4,2,No evidence of clusters,,,20,20,both,352.9
+noise_gaussian,1011,,2,2,3,2,No evidence of clusters,,,20,20,both,353.4
+noise_gaussian,1012,,2,2,2,2,No evidence of clusters,,,20,20,both,348.4
+noise_gaussian,1013,,2,2,4,2,No evidence of clusters,,,20,20,both,350.4
+noise_gaussian,1014,,2,2,6,2,No evidence of clusters,,,20,20,both,347.8
+noise_gaussian,1015,,5,3,5,5,No evidence of clusters,,,20,20,both,349.5
+noise_gaussian,1016,,2,2,6,2,No evidence of clusters,,,20,20,both,345.9
+noise_gaussian,1017,,3,3,4,3,No evidence of clusters,,,20,20,both,349.2
+noise_gaussian,1018,,2,2,5,2,No evidence of clusters,,,20,20,both,348.1
+noise_gaussian,1019,,2,2,4,2,No evidence of clusters,,,20,20,both,349.1
+noise_gaussian,1020,,2,3,2,2,No evidence of clusters,,,20,20,both,351.3
+noise_gaussian,1021,,2,2,6,2,No evidence of clusters,,,20,20,both,353.3
+noise_gaussian,1022,,2,2,4,2,No evidence of clusters,,,20,20,both,353.3
+noise_gaussian,1023,,2,2,2,2,No evidence of clusters,,,20,20,both,351.5
+noise_gaussian,1024,,2,2,6,2,No evidence of clusters,,,20,20,both,348.7
+noise_gaussian,1025,,2,2,4,2,No evidence of clusters,,,20,20,both,352.4
+noise_gaussian,1026,,2,2,2,2,No evidence of clusters,,,20,20,both,347.5
+noise_gaussian,1027,,3,2,6,3,No evidence of clusters,,,20,20,both,349.0
+noise_gaussian,1028,,3,3,6,3,No evidence of clusters,,,20,20,both,352.0
+noise_gaussian,1029,,2,2,6,2,No evidence of clusters,,,20,20,both,354.2
+noise_gaussian,1030,,3,3,6,3,No evidence of clusters,,,20,20,both,352.6
+noise_gaussian,1031,,2,2,6,2,No evidence of clusters,,,20,20,both,353.1
+noise_gaussian,1032,,2,2,6,2,No evidence of clusters,,,20,20,both,347.2
+noise_gaussian,1033,,2,2,4,2,No evidence of clusters,,,20,20,both,348.7
+noise_gaussian,1034,,2,2,2,2,No evidence of clusters,,,20,20,both,355.4
+noise_gaussian,1035,,2,2,2,2,No evidence of clusters,,,20,20,both,354.9
+noise_gaussian,1036,,5,4,5,5,No evidence of clusters,,,20,20,both,349.3
+noise_gaussian,1037,,2,2,6,2,No evidence of clusters,,,20,20,both,351.9
+noise_gaussian,1038,,2,2,2,2,No evidence of clusters,,,20,20,both,342.6
+noise_gaussian,1039,,2,2,3,2,No evidence of clusters,,,20,20,both,344.2
+noise_gaussian,1040,,2,2,2,2,No evidence of clusters,,,20,20,both,352.1
+noise_gaussian,1041,,2,2,4,2,No evidence of clusters,,,20,20,both,355.0
+noise_gaussian,1042,,2,2,6,2,No evidence of clusters,,,20,20,both,360.5
+noise_gaussian,1043,,2,2,4,2,No evidence of clusters,,,20,20,both,360.2
+noise_gaussian,1044,,2,2,3,2,No evidence of clusters,,,20,20,both,368.1
+noise_gaussian,1045,,2,2,4,2,No evidence of clusters,,,20,20,both,369.6
+noise_gaussian,1046,,2,2,4,2,No evidence of clusters,,,20,20,both,370.8
+noise_gaussian,1047,,2,2,4,2,No evidence of clusters,,,20,20,both,372.5
+noise_gaussian,1048,,2,2,4,2,No evidence of clusters,,,20,20,both,362.2
+noise_gaussian,1049,,2,2,2,2,No evidence of clusters,,,20,20,both,364.0
+noise_uniform,1000,,6,6,6,6,No evidence of clusters,,,20,20,both,358.6
+noise_uniform,1001,,6,6,6,6,No evidence of clusters,,,20,20,both,359.6
+noise_uniform,1002,,6,6,6,6,No evidence of clusters,,,20,20,both,356.3
+noise_uniform,1003,,6,6,6,6,Weak or ambiguous structure,,,20,20,both,358.8
+noise_uniform,1004,,6,6,6,6,No evidence of clusters,,,20,20,both,358.0
+noise_uniform,1005,,4,4,6,4,No evidence of clusters,,,20,20,both,357.8
+noise_uniform,1006,,6,6,6,6,No evidence of clusters,,,20,20,both,361.3
+noise_uniform,1007,,6,6,5,6,No evidence of clusters,,,20,20,both,363.9
+noise_uniform,1008,,5,6,6,6,No evidence of clusters,,,20,20,both,347.8
+noise_uniform,1009,,6,6,6,6,No evidence of clusters,,,20,20,both,348.3
+noise_uniform,1010,,6,6,6,6,No evidence of clusters,,,20,20,both,354.5
+noise_uniform,1011,,6,6,6,6,No evidence of clusters,,,20,20,both,357.6
+noise_uniform,1012,,6,6,6,6,No evidence of clusters,,,20,20,both,376.4
+noise_uniform,1013,,6,6,6,6,No evidence of clusters,,,20,20,both,377.5
+noise_uniform,1014,,6,6,6,6,Weak or ambiguous structure,,,20,20,both,357.9
+noise_uniform,1015,,6,6,6,6,No evidence of clusters,,,20,20,both,360.5
+noise_uniform,1016,,5,6,6,6,No evidence of clusters,,,20,20,both,352.6
+noise_uniform,1017,,6,6,6,6,No evidence of clusters,,,20,20,both,352.7
+noise_uniform,1018,,6,6,6,6,No evidence of clusters,,,20,20,both,351.1
+noise_uniform,1019,,4,5,6,4,No evidence of clusters,,,20,20,both,352.8
+noise_uniform,1020,,6,6,6,6,Weak or ambiguous structure,,,20,20,both,348.2
+noise_uniform,1021,,6,6,6,6,No evidence of clusters,,,20,20,both,348.9
+noise_uniform,1022,,6,6,6,6,No evidence of clusters,,,20,20,both,346.3
+noise_uniform,1023,,6,6,5,6,No evidence of clusters,,,20,20,both,347.7
+noise_uniform,1024,,6,6,6,6,No evidence of clusters,,,20,20,both,345.6
+noise_uniform,1025,,6,6,6,6,No evidence of clusters,,,20,20,both,345.3
+noise_uniform,1026,,6,6,6,6,No evidence of clusters,,,20,20,both,344.6
+noise_uniform,1027,,6,6,6,6,No evidence of clusters,,,20,20,both,347.2
+noise_uniform,1028,,4,6,6,6,No evidence of clusters,,,20,20,both,344.2
+noise_uniform,1029,,6,6,6,6,No evidence of clusters,,,20,20,both,343.9
+noise_uniform,1030,,6,6,5,6,No evidence of clusters,,,20,20,both,344.7
+noise_uniform,1031,,6,6,6,6,No evidence of clusters,,,20,20,both,346.2
+noise_uniform,1032,,6,6,6,6,No evidence of clusters,,,20,20,both,344.6
+noise_uniform,1033,,6,6,6,6,No evidence of clusters,,,20,20,both,345.3
+noise_uniform,1034,,6,6,6,6,No evidence of clusters,,,20,20,both,345.9
+noise_uniform,1035,,6,6,6,6,No evidence of clusters,,,20,20,both,346.8
+noise_uniform,1036,,6,6,6,6,No evidence of clusters,,,20,20,both,345.8
+noise_uniform,1037,,4,4,5,4,No evidence of clusters,,,20,20,both,346.0
+noise_uniform,1038,,6,6,6,6,No evidence of clusters,,,20,20,both,344.7
+noise_uniform,1039,,6,6,6,6,No evidence of clusters,,,20,20,both,346.6
+noise_uniform,1040,,6,6,6,6,No evidence of clusters,,,20,20,both,344.9
+noise_uniform,1041,,6,6,6,6,No evidence of clusters,,,20,20,both,346.7
+noise_uniform,1042,,6,6,6,6,No evidence of clusters,,,20,20,both,345.7
+noise_uniform,1043,,6,6,6,6,No evidence of clusters,,,20,20,both,348.9
+noise_uniform,1044,,6,6,6,6,No evidence of clusters,,,20,20,both,345.2
+noise_uniform,1045,,6,6,6,6,No evidence of clusters,,,20,20,both,346.5
+noise_uniform,1046,,6,6,6,6,No evidence of clusters,,,20,20,both,344.9
+noise_uniform,1047,,4,4,6,4,No evidence of clusters,,,20,20,both,349.2
+noise_uniform,1048,,6,6,5,6,No evidence of clusters,,,20,20,both,344.4
+noise_uniform,1049,,6,6,6,6,No evidence of clusters,,,20,20,both,345.7
+blobs_separated,1000,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5,20,20,both,338.4
+blobs_separated,1001,4,4,4,2,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,341.5
+blobs_separated,1002,4,3,4,3,3,Weak or ambiguous structure,3,3;4;5,20,20,both,341.5
+blobs_separated,1003,4,4,4,4,4,Weak or ambiguous structure,2,2;4;5,20,20,both,341.7
+blobs_separated,1004,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5;6,20,20,both,340.5
+blobs_separated,1005,4,3,4,3,3,Weak or ambiguous structure,3,3;4;5;6,20,20,both,342.9
+blobs_separated,1006,4,4,4,4,4,Clear structure,4,4;5;6,20,20,both,342.7
+blobs_separated,1007,4,2,2,2,2,Weak or ambiguous structure,2,2;3;4,20,20,both,344.3
+blobs_separated,1008,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,342.8
+blobs_separated,1009,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5,20,20,both,344.8
+blobs_separated,1010,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5,20,20,both,342.6
+blobs_separated,1011,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5,20,20,both,341.9
+blobs_separated,1012,4,4,4,3,4,Weak or ambiguous structure,3,3;4;5;6,20,20,both,342.1
+blobs_separated,1013,4,4,4,4,4,Weak or ambiguous structure,3,2;3;4;5;6,20,20,both,344.0
+blobs_separated,1014,4,4,4,4,4,Clear structure,4,3;4;5,20,20,both,341.4
+blobs_separated,1015,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5,20,20,both,342.4
+blobs_separated,1016,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4,20,20,both,342.7
+blobs_separated,1017,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5,20,20,both,344.7
+blobs_separated,1018,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,342.4
+blobs_separated,1019,4,3,4,3,3,Weak or ambiguous structure,3,3;4;5,20,20,both,343.3
+blobs_separated,1020,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5,20,20,both,340.6
+blobs_separated,1021,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5,20,20,both,343.7
+blobs_separated,1022,4,3,3,3,3,Weak or ambiguous structure,2,2;3;4;5,20,20,both,342.6
+blobs_separated,1023,4,4,4,4,4,Clear structure,4,4;5,20,20,both,341.7
+blobs_separated,1024,4,2,3,2,2,Weak or ambiguous structure,2,2;3;4;5,20,20,both,328.3
+blobs_separated,1025,4,4,4,4,4,Clear structure,4,2;4;5,20,20,both,330.0
+blobs_separated,1026,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5,20,20,both,323.2
+blobs_separated,1027,4,3,4,3,3,Clear structure,3,3;4;5,20,20,both,324.4
+blobs_separated,1028,4,3,4,2,3,Weak or ambiguous structure,2,2;3;4,20,20,both,342.4
+blobs_separated,1029,4,4,4,4,4,Weak or ambiguous structure,3,2;3;4;5,20,20,both,345.0
+blobs_separated,1030,4,4,4,4,4,Clear structure,4,3;4;5,20,20,both,340.7
+blobs_separated,1031,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5,20,20,both,342.2
+blobs_separated,1032,4,3,3,3,3,Weak or ambiguous structure,2,2;3;4;5,20,20,both,360.0
+blobs_separated,1033,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5;6,20,20,both,361.0
+blobs_separated,1034,4,3,3,3,3,Weak or ambiguous structure,2,2;3,20,20,both,353.0
+blobs_separated,1035,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5,20,20,both,352.7
+blobs_separated,1036,4,3,4,2,3,Weak or ambiguous structure,2,2;3;4;5,20,20,both,345.2
+blobs_separated,1037,4,2,4,3,2,Weak or ambiguous structure,2,2;4;5,20,20,both,345.8
+blobs_separated,1038,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,341.7
+blobs_separated,1039,4,3,4,3,3,Weak or ambiguous structure,3,3;4;5,20,20,both,342.0
+blobs_separated,1040,4,2,3,2,2,Weak or ambiguous structure,2,2;3,20,20,both,344.5
+blobs_separated,1041,4,4,4,4,4,Weak or ambiguous structure,2,2;4;5;6,20,20,both,343.6
+blobs_separated,1042,4,3,4,3,3,Weak or ambiguous structure,3,3;4;5;6,20,20,both,342.0
+blobs_separated,1043,4,4,4,3,4,Weak or ambiguous structure,2,2;3;4;5,20,20,both,340.5
+blobs_separated,1044,4,4,4,4,4,Weak or ambiguous structure,2,2;4;5;6,20,20,both,343.4
+blobs_separated,1045,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,344.2
+blobs_separated,1046,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5;6,20,20,both,341.5
+blobs_separated,1047,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5,20,20,both,342.6
+blobs_separated,1048,4,4,4,4,4,Weak or ambiguous structure,4,4;5,20,20,both,342.4
+blobs_separated,1049,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5;6,20,20,both,343.8
+blobs_overlap,1000,4,3,3,3,3,Weak or ambiguous structure,2,2;3;4,20,20,both,340.8
+blobs_overlap,1001,4,2,4,2,2,Weak or ambiguous structure,3,2;3;4,20,20,both,343.6
+blobs_overlap,1002,4,2,3,3,3,Weak or ambiguous structure,,,20,20,both,344.0
+blobs_overlap,1003,4,4,4,2,4,Clear structure,4.0,2;3;4;5,20,20,both,345.8
+blobs_overlap,1004,4,3,4,3,3,Weak or ambiguous structure,4.0,3;4;5,20,20,both,341.6
+blobs_overlap,1005,4,3,3,3,3,Clear structure,3.0,2;3,20,20,both,344.2
+blobs_overlap,1006,4,4,4,4,4,Clear structure,4,3;4;5,20,20,both,341.3
+blobs_overlap,1007,4,2,2,2,2,Clear structure,2,2,20,20,both,346.7
+blobs_overlap,1008,4,3,4,3,3,Weak or ambiguous structure,2,2;3,20,20,both,342.9
+blobs_overlap,1009,4,3,4,3,3,Clear structure,3,2;3,20,20,both,342.4
+blobs_overlap,1010,4,4,4,4,4,Weak or ambiguous structure,,,20,20,both,344.6
+blobs_overlap,1011,4,3,4,3,3,Weak or ambiguous structure,2.0,2;4,20,20,both,344.6
+blobs_overlap,1012,4,2,2,2,2,Weak or ambiguous structure,,,20,20,both,340.4
+blobs_overlap,1013,4,4,4,4,4,Weak or ambiguous structure,3.0,3;4;5,20,20,both,340.2
+blobs_overlap,1014,4,4,4,4,4,Clear structure,4,3;4;5,20,20,both,344.4
+blobs_overlap,1015,4,4,4,4,4,Clear structure,3,3,20,20,both,344.3
+blobs_overlap,1016,4,2,2,5,2,Clear structure,2,2,20,20,both,343.7
+blobs_overlap,1017,4,4,4,4,4,Clear structure,4,3;4;5,20,20,both,343.1
+blobs_overlap,1018,4,2,3,2,2,Weak or ambiguous structure,2,2;3;4;5,20,20,both,344.5
+blobs_overlap,1019,4,3,3,3,3,Clear structure,3,3;4,20,20,both,342.3
+blobs_overlap,1020,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4,20,20,both,340.4
+blobs_overlap,1021,4,3,3,3,3,Clear structure,3,3;4,20,20,both,343.0
+blobs_overlap,1022,4,3,3,3,3,Weak or ambiguous structure,2.0,2;3,20,20,both,343.7
+blobs_overlap,1023,4,2,4,2,2,Weak or ambiguous structure,2.0,2;4,20,20,both,344.9
+blobs_overlap,1024,4,2,3,2,2,Clear structure,2.0,2;3,20,20,both,341.4
+blobs_overlap,1025,4,2,2,2,2,Weak or ambiguous structure,,,20,20,both,343.9
+blobs_overlap,1026,4,3,4,3,3,Clear structure,3,2;3;4;5;6,20,20,both,340.2
+blobs_overlap,1027,4,3,3,3,3,Clear structure,3,3;4,20,20,both,345.9
+blobs_overlap,1028,4,2,3,2,2,Clear structure,2,2,20,20,both,342.8
+blobs_overlap,1029,4,4,4,4,4,Clear structure,4,3;4,20,20,both,341.3
+blobs_overlap,1030,4,3,4,3,3,Weak or ambiguous structure,4,2;3;4,20,20,both,341.4
+blobs_overlap,1031,4,2,4,2,2,Weak or ambiguous structure,2,2;3;4,20,20,both,343.3
+blobs_overlap,1032,4,2,3,2,2,Weak or ambiguous structure,2,2;3,20,20,both,342.6
+blobs_overlap,1033,4,4,4,4,4,Clear structure,4,3;4,20,20,both,342.9
+blobs_overlap,1034,4,3,3,3,3,Weak or ambiguous structure,2,2;3;4,20,20,both,340.9
+blobs_overlap,1035,4,3,3,3,3,Clear structure,3,3;4,20,20,both,342.4
+blobs_overlap,1036,4,2,2,2,2,Clear structure,2,2,20,20,both,343.1
+blobs_overlap,1037,4,2,2,2,2,Clear structure,2,2,20,20,both,344.6
+blobs_overlap,1038,4,2,2,6,2,Clear structure,2,2,20,20,both,344.5
+blobs_overlap,1039,4,3,3,3,3,Clear structure,3,3;4,20,20,both,345.1
+blobs_overlap,1040,4,2,3,2,2,Clear structure,2,2,20,20,both,344.6
+blobs_overlap,1041,4,4,4,4,4,Clear structure,4,4;6,20,20,both,344.1
+blobs_overlap,1042,4,3,3,3,3,Weak or ambiguous structure,3,3;4;5,20,20,both,341.1
+blobs_overlap,1043,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5,20,20,both,343.1
+blobs_overlap,1044,4,4,4,4,4,Clear structure,4,4;5;6,20,20,both,343.1
+blobs_overlap,1045,4,3,4,3,3,Weak or ambiguous structure,3,3;4;5,20,20,both,343.5
+blobs_overlap,1046,4,4,4,4,4,Weak or ambiguous structure,3,3;4,20,20,both,343.5
+blobs_overlap,1047,4,2,3,2,2,Clear structure,2,2;3;4,20,20,both,345.2
+blobs_overlap,1048,4,3,4,4,4,Clear structure,4,4,20,20,both,342.2
+blobs_overlap,1049,4,4,4,4,4,Weak or ambiguous structure,2,2;4,20,20,both,343.4
+blobs_density,1000,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,245.3
+blobs_density,1001,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,245.8
+blobs_density,1002,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,263.0
+blobs_density,1003,4,4,4,3,4,Weak or ambiguous structure,3,3;4;5;6,20,20,both,262.2
+blobs_density,1004,4,4,4,3,4,Clear structure,3,3;4;5;6,20,20,both,245.8
+blobs_density,1005,4,4,4,4,4,Weak or ambiguous structure,4,4;5;6,20,20,both,246.3
+blobs_density,1006,4,4,4,3,4,Clear structure,4,4;5;6,20,20,both,241.1
+blobs_density,1007,4,2,2,2,2,Weak or ambiguous structure,2,2;3;4,20,20,both,241.5
+blobs_density,1008,4,4,4,4,4,Weak or ambiguous structure,2,2;4;5;6,20,20,both,236.1
+blobs_density,1009,4,4,4,4,4,Weak or ambiguous structure,4,3;4;5;6,20,20,both,236.4
+blobs_density,1010,4,4,4,3,4,Clear structure,4,2;3;4;5;6,20,20,both,239.9
+blobs_density,1011,4,4,4,3,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,238.4
+blobs_density,1012,4,2,3,2,2,Weak or ambiguous structure,4,3;4;5;6,20,20,both,240.3
+blobs_density,1013,4,4,4,4,4,Clear structure,4,2;4;5;6,20,20,both,240.1
+blobs_density,1014,4,4,4,4,4,Weak or ambiguous structure,4,4;5;6,20,20,both,238.3
+blobs_density,1015,4,4,4,4,4,Weak or ambiguous structure,4,4;5;6,20,20,both,238.8
+blobs_density,1016,4,3,6,5,3,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,234.9
+blobs_density,1017,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5;6,20,20,both,234.6
+blobs_density,1018,4,3,4,2,3,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,237.8
+blobs_density,1019,4,3,4,3,3,Weak or ambiguous structure,3,2;3;4;5;6,20,20,both,237.5
+blobs_density,1020,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,260.3
+blobs_density,1021,4,3,4,3,3,Clear structure,3,2;3;4;5;6,20,20,both,260.9
+blobs_density,1022,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,253.6
+blobs_density,1023,4,4,4,4,4,Weak or ambiguous structure,3,2;3;4;5;6,20,20,both,252.6
+blobs_density,1024,4,2,3,2,2,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,246.7
+blobs_density,1025,4,4,4,3,4,Weak or ambiguous structure,3,2;3;4;5;6,20,20,both,246.9
+blobs_density,1026,4,3,4,3,3,Weak or ambiguous structure,3,3;4;5;6,20,20,both,258.0
+blobs_density,1027,4,3,3,3,3,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,258.9
+blobs_density,1028,4,2,6,6,6,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,255.5
+blobs_density,1029,4,4,4,3,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,254.6
+blobs_density,1030,4,4,4,4,4,Clear structure,4,3;4;5;6,20,20,both,250.9
+blobs_density,1031,4,4,4,2,4,Weak or ambiguous structure,2,2;4;5;6,20,20,both,249.9
+blobs_density,1032,4,2,3,3,3,Clear structure,3,3;4;5;6,20,20,both,251.8
+blobs_density,1033,4,4,4,3,4,Weak or ambiguous structure,5,3;4;5;6,20,20,both,250.9
+blobs_density,1034,4,3,3,3,3,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,256.8
+blobs_density,1035,4,4,4,3,4,Weak or ambiguous structure,3,3;4;5;6,20,20,both,256.2
+blobs_density,1036,4,4,4,2,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,252.6
+blobs_density,1037,4,5,4,3,5,Weak or ambiguous structure,2,2;4;5;6,20,20,both,252.7
+blobs_density,1038,4,4,6,5,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,242.1
+blobs_density,1039,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,241.7
+blobs_density,1040,4,4,3,2,4,Weak or ambiguous structure,2,2;5;6,20,20,both,262.2
+blobs_density,1041,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5;6,20,20,both,261.1
+blobs_density,1042,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,280.2
+blobs_density,1043,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5,20,20,both,280.0
+blobs_density,1044,4,4,4,4,4,Clear structure,4,2;3;4;5;6,20,20,both,248.5
+blobs_density,1045,4,4,5,4,4,Weak or ambiguous structure,4,4;5;6,20,20,both,248.1
+blobs_density,1046,4,4,4,3,4,Weak or ambiguous structure,3,3;4;5;6,20,20,both,237.2
+blobs_density,1047,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,237.4
+blobs_density,1048,4,4,4,4,4,Clear structure,4,2;4;5;6,20,20,both,236.7
+blobs_density,1049,4,4,4,3,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,237.9
+blobs_aniso,1000,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4,20,20,both,236.2
+blobs_aniso,1001,4,2,4,2,2,Weak or ambiguous structure,4,2;3;4,20,20,both,236.4
+blobs_aniso,1002,4,2,6,2,2,Weak or ambiguous structure,2,2;4,20,20,both,237.1
+blobs_aniso,1003,4,3,4,3,3,Clear structure,3,3;4;5,20,20,both,234.7
+blobs_aniso,1004,4,2,4,3,2,Weak or ambiguous structure,2,2;3,20,20,both,235.8
+blobs_aniso,1005,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,235.5
+blobs_aniso,1006,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5,20,20,both,234.9
+blobs_aniso,1007,4,2,4,2,2,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,234.5
+blobs_aniso,1008,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,241.1
+blobs_aniso,1009,4,3,4,3,3,Clear structure,3,3;4;5,20,20,both,240.4
+blobs_aniso,1010,4,3,4,3,3,Weak or ambiguous structure,3.0,3;4;5,20,20,both,241.3
+blobs_aniso,1011,4,4,4,4,4,Weak or ambiguous structure,3.0,3;4;5;6,20,20,both,241.3
+blobs_aniso,1012,4,4,4,6,4,Weak or ambiguous structure,,,20,20,both,252.0
+blobs_aniso,1013,4,4,4,4,4,Weak or ambiguous structure,2.0,2;4;5;6,20,20,both,250.5
+blobs_aniso,1014,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5,20,20,both,262.3
+blobs_aniso,1015,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,262.1
+blobs_aniso,1016,4,2,4,3,2,Weak or ambiguous structure,2,2;3;4;5,20,20,both,258.3
+blobs_aniso,1017,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5,20,20,both,258.6
+blobs_aniso,1018,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5;6,20,20,both,261.0
+blobs_aniso,1019,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4,20,20,both,262.4
+blobs_aniso,1020,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,259.3
+blobs_aniso,1021,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5;6,20,20,both,260.1
+blobs_aniso,1022,4,2,2,2,2,Clear structure,2,2,20,20,both,248.7
+blobs_aniso,1023,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,247.1
+blobs_aniso,1024,4,3,3,3,3,Weak or ambiguous structure,2,2;3,20,20,both,264.6
+blobs_aniso,1025,4,3,4,3,3,Weak or ambiguous structure,3,3;4;5;6,20,20,both,263.4
+blobs_aniso,1026,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5,20,20,both,248.9
+blobs_aniso,1027,4,3,4,3,3,Clear structure,3,3;4;5,20,20,both,248.7
+blobs_aniso,1028,4,2,3,2,2,Clear structure,2,2,20,20,both,242.1
+blobs_aniso,1029,4,4,4,4,4,Weak or ambiguous structure,3,3;4;5,20,20,both,241.1
+blobs_aniso,1030,4,4,4,4,4,Weak or ambiguous structure,3,2;3;4;5,20,20,both,258.4
+blobs_aniso,1031,4,3,3,3,3,Clear structure,3,3;4,20,20,both,260.1
+blobs_aniso,1032,4,3,3,3,3,Weak or ambiguous structure,2,2;3,20,20,both,246.9
+blobs_aniso,1033,4,4,4,5,4,Weak or ambiguous structure,2,2;3;4;5,20,20,both,245.9
+blobs_aniso,1034,4,3,3,3,3,Clear structure,3,3;4;5,20,20,both,226.5
+blobs_aniso,1035,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5,20,20,both,226.4
+blobs_aniso,1036,4,3,3,3,3,Clear structure,3,3,20,20,both,227.3
+blobs_aniso,1037,4,4,4,3,4,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,225.7
+blobs_aniso,1038,4,3,4,3,3,Clear structure,3,3;4;5,20,20,both,246.9
+blobs_aniso,1039,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5,20,20,both,247.9
+blobs_aniso,1040,4,2,3,2,2,Weak or ambiguous structure,2,2;3;4,20,20,both,242.0
+blobs_aniso,1041,4,4,4,4,4,Weak or ambiguous structure,2,2;4;5,20,20,both,241.6
+blobs_aniso,1042,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5,20,20,both,235.8
+blobs_aniso,1043,4,3,3,3,3,Weak or ambiguous structure,2,2;3,20,20,both,236.8
+blobs_aniso,1044,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,245.3
+blobs_aniso,1045,4,4,4,4,4,Weak or ambiguous structure,2,2;3;4;5,20,20,both,244.8
+blobs_aniso,1046,4,3,4,3,3,Weak or ambiguous structure,2,2;3;4;5,20,20,both,231.1
+blobs_aniso,1047,4,4,4,4,4,Clear structure,4,3;4;5,20,20,both,231.5
+blobs_aniso,1048,4,4,4,2,4,Weak or ambiguous structure,4,3;4;5;6,20,20,both,236.0
+blobs_aniso,1049,4,2,4,2,2,Weak or ambiguous structure,2,2;3;4;5;6,20,20,both,235.6
+moons,1000,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,256.2
+moons,1001,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,255.8
+moons,1002,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,236.4
+moons,1003,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,237.0
+moons,1004,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,233.5
+moons,1005,2,6,6,6,6,Clear structure,2.0,2,20,20,both,233.6
+moons,1006,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,235.1
+moons,1007,2,2,6,6,6,Clear structure,2.0,2,20,20,both,235.1
+moons,1008,2,6,6,6,6,Weak or ambiguous structure,,,20,20,both,239.5
+moons,1009,2,2,6,5,2,Clear structure,2.0,2,20,20,both,238.3
+moons,1010,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,238.7
+moons,1011,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,237.8
+moons,1012,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,235.5
+moons,1013,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,235.4
+moons,1014,2,2,6,6,6,Clear structure,2.0,2,20,20,both,236.2
+moons,1015,2,2,2,6,2,Clear structure,2.0,2,20,20,both,236.3
+moons,1016,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,256.3
+moons,1017,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,256.7
+moons,1018,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,258.0
+moons,1019,2,2,5,6,2,Weak or ambiguous structure,,,20,20,both,258.3
+moons,1020,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,241.6
+moons,1021,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,241.6
+moons,1022,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,239.9
+moons,1023,2,2,6,6,6,Clear structure,2.0,2,20,20,both,239.1
+moons,1024,2,2,6,6,6,Clear structure,2.0,2,20,20,both,241.1
+moons,1025,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,240.6
+moons,1026,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,242.4
+moons,1027,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,241.7
+moons,1028,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,239.8
+moons,1029,2,6,6,6,6,Weak or ambiguous structure,,,20,20,both,240.0
+moons,1030,2,2,6,6,6,Clear structure,2.0,2,20,20,both,239.1
+moons,1031,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,239.3
+moons,1032,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,235.7
+moons,1033,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,235.7
+moons,1034,2,2,6,6,6,Clear structure,2.0,2,20,20,both,236.8
+moons,1035,2,2,6,6,6,Weak or ambiguous structure,,,20,20,both,236.6

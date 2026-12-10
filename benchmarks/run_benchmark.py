@@ -20,7 +20,8 @@ from sklearn.preprocessing import StandardScaler
 from clustrust.core.evidence import evidence_profile, summarize
 from clustrust.core.runner import sweep
 
-SCENARIOS = ["noise_gaussian", "noise_uniform", "blobs_separated", "blobs_overlap", "moons"]
+SCENARIOS = ["noise_gaussian", "noise_uniform", "blobs_separated", "blobs_overlap",
+             "blobs_density", "blobs_aniso", "moons"]
 K_MAX = 6
 N_POINTS = 200
 
@@ -50,12 +51,22 @@ def make_data(scenario, seed):
     elif scenario == "moons":
         X, _ = make_moons(n_samples=N_POINTS, noise=0.1, random_state=seed)
         k_true = 2
+    elif scenario == "blobs_density":
+        # unequal spread AND unequal size
+        X, _ = make_blobs(n_samples=[80, 60, 40, 20], centers=None, n_features=3,
+                          cluster_std=[0.5, 1.0, 1.5, 2.5], random_state=seed)
+        k_true = 4
+    elif scenario == "blobs_aniso":      # elongated, correlated clusters
+        X, _ = make_blobs(n_samples=N_POINTS, centers=4, n_features=3,
+                          cluster_std=1.0, random_state=seed)
+        X = X @ rng.normal(size=(3, 3))
+        k_true = 4
     else:
         raise ValueError(scenario)
     return StandardScaler().fit_transform(X), k_true
 
 
-def run_one(scenario, seed, n_null, n_rounds, null):
+def run_one(scenario, seed, n_null, n_rounds, null, prof_dir=None):
     t0 = time.time()
     X, k_true = make_data(scenario, seed)
     ks = range(2, K_MAX + 1)
@@ -68,6 +79,9 @@ def run_one(scenario, seed, n_null, n_rounds, null):
     # ClusTrust
     prof, _ = evidence_profile(X, k_range=ks, n_null=n_null, n_rounds=n_rounds,
                                seed=seed, null=null)
+    if prof_dir:
+        Path(prof_dir).mkdir(parents=True, exist_ok=True)
+        prof.to_csv(Path(prof_dir) / f"{scenario}_{seed}.csv", index=False)
     s = summarize(prof)
     return {"scenario": scenario, "seed": seed,
             "k_true": np.nan if k_true is None else k_true,
@@ -98,7 +112,7 @@ def run(a):
     for i in range(0, len(todo), step):
         chunk = todo[i:i + step]
         rows = Parallel(n_jobs=a.jobs)(
-            delayed(run_one)(s, seed, a.n_null, a.n_rounds, a.null) for s, seed in chunk)
+            delayed(run_one)(s, seed, a.n_null, a.n_rounds, a.null, f"benchmarks/profiles_{a.tag}") for s, seed in chunk)
         pd.DataFrame(rows).to_csv(raw, mode="a", header=not raw.exists(), index=False)
         print(f"saved {i + len(chunk)}/{len(todo)}")        # safe to stop and restart
 

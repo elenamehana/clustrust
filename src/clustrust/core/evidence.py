@@ -114,3 +114,25 @@ def decide(prof: pd.DataFrame, **overrides) -> tuple[str, str]:
     """Return (verdict, reason). Thresholds can be overridden."""
     s = summarize(prof, **overrides)
     return s["verdict"], s["reason"]
+
+def pick_k(prof, passing, rule="pac", **overrides):
+    """Preferred k among the passing k under one of four rules (ties go to the smaller k)."""
+    p = {**DEFAULTS, **overrides}
+    if not passing:
+        return None
+    sub = prof[prof["k"].isin(passing)].copy()
+    zcols = [c for c in prof.columns if c.endswith("_z")]
+    if rule == "pac":
+        return int(sub.sort_values(["pac", "k"])["k"].iloc[0])
+    if rule == "z":
+        sub["m"] = sub[zcols].mean(axis=1)
+        return int(sub.sort_values(["m", "k"], ascending=[False, True])["k"].iloc[0])
+    if rule == "vote":
+        favs = [int(sub.loc[sub[c].idxmax(), "k"]) for c in zcols]
+        top = Counter(favs).most_common()
+        best_n = top[0][1]
+        return min(k for k, n in top if n == best_n)
+    if rule == "smallest_stable":
+        ok = sub[sub["stability"] >= 0.85]
+        return int((ok if len(ok) else sub)["k"].min())
+    raise ValueError(rule)
