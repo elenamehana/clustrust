@@ -18,6 +18,7 @@ NULL_MODEL = 'both'
 THRESHOLDS = {'z': 2.0, 'min_indices': 2, 'stability': 0.8, 'agreement': 0.8}
 CONS_ALGO = 'kmeans'
 CONS_K = 3
+RULE = 'z'
 
 df = load_csv('noise_uniform.csv')
 X, columns = prepare(df, scale='standard', missing='drop', pca=None, log1p=False)
@@ -33,7 +34,7 @@ prof, cal = evidence_profile(X, ALGORITHMS, K_RANGE, n_null=N_NULL, n_rounds=N_R
                              seed=SEED, cons_algo=CONS_ALGO, null=NULL_MODEL)
 prof.to_csv("evidence_profile.csv", index=False)
 cal.to_csv("calibrated.csv", index=False)
-summary = summarize(prof, **THRESHOLDS)
+summary = summarize(prof, rule=RULE, **THRESHOLDS)
 print("Verdict:", summary["verdict"], "| best k:", summary["best_k"], "| passing:", summary["candidates"])
 print(summary["reason"])
 

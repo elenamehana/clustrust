@@ -40,7 +40,8 @@
     },
     "preset": "literature",
     "consensus_algorithm": "kmeans",
-    "consensus_k": 3
+    "consensus_k": 3,
+    "k_rule": "z"
   },
   "parameters": {
     "z": {
@@ -107,6 +108,14 @@
     }
   },
   "verdict": {
+    "label": "Clear structure",
+    "reason": "k = 3 is the only k that beats the null on at least 2 indices and is stable and consistent across algorithms.",
+    "best_k": 3,
+    "candidates": [
+      3
+    ]
+  },
+  "verdict_previous_pac_rule": {
     "label": "Clear structure",
     "reason": "k = 3 is the only k that beats the null on at least 2 indices and is stable and consistent across algorithms.",
     "best_k": 3,

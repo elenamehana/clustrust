@@ -54,6 +54,13 @@ DEFAULTS = {
   "kind": "literature",
   "source": "Hennig 2008 / fpc & clustrd documentation: 0.85 or more is highly stable"
 }, 
+    "k_rule": {"value": "z", "kind": "ours",
+               "source": "Chosen on tuning seeds 1000-1049 of the simulation benchmark "
+                         "(--null both, 50 datasets x 5 structured scenarios), declared before "
+                         "the report seeds 2000-2099. Alternatives: lowest PAC "
+                         "(Senbabaoglu et al. 2014), index vote, smallest stable k.",
+               "note": "Highest mean calibrated z among the passing k. A tie-break, not a "
+                       "point estimate: the passing set is the primary output."},
 }
 
 PRESETS = {

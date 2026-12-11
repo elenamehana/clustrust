@@ -272,6 +272,14 @@ class App(tk.Tk):
         self._tip(cb_ca, "Algorithm used for the resamples behind consensus, PAC and point confidence.")
         self._tip(sp_ck, "Number of groups for the consensus clustering. Filled in with the best "
                          "supported k after an evidence run.")
+        
+        self.rule_var = tk.StringVar(value=value("k_rule"))
+        cb_rule = self._combo(box, "Preferred-k rule", self.rule_var,
+                      ["z", "pac", "vote", "smallest_stable"], 3, 4, 14)
+        self._tip(cb_rule, "How the preferred k is chosen among the k that pass. The passing set is the "
+                   "main result; this is only a tie-break. z = highest mean calibrated z.", "k_rule")
+
+
 
     def _build_buttons(self, parent):
         bar = ttk.Frame(parent)
@@ -405,6 +413,7 @@ class App(tk.Tk):
         self.minidx_var.set(value("min_indices"))
         self.stab_var.set(value("stability_ari"))
         self.agree_var.set(value("agreement_ari"))
+        self.rule_var.set(value("k_rule"))
         self.status.config(text="Literature defaults restored. Sources are in the tooltips and session.json.")
 
     def _read_settings(self):
@@ -747,12 +756,11 @@ class App(tk.Tk):
         thr = self._read_thresholds()
         if thr is None:
             return
-        s = summarize(self.prof, **thr)
+        s = summarize(self.prof, rule=self.rule_var.get(), **thr)
         crit = criteria(self.prof, **thr)
         self.summary = s
-        best = f"   (best supported k = {s['best_k']})" if s["best_k"] is not None else ""
-        self.verdict_label.config(text=s["verdict"] + best,
-                                  foreground=VERDICT_COLORS.get(s["verdict"], "black"))
+        best = (f" (preferred k = {s['best_k']}, rule: {s['rule']}; passing: {s['candidates']})" if s["best_k"] is not None else "")
+        self.verdict_label.config(text=s["verdict"] + best, foreground=VERDICT_COLORS.get(s["verdict"], "black"))
         self.reason_label.config(text=s["reason"])
         if s["best_k"] is not None:
             self.cons_k.set(s["best_k"])
@@ -767,7 +775,7 @@ class App(tk.Tk):
             rows.append([int(r["k"])] + [f"{r[c]:.1f}" for c in zcols] +
                         [f"{r['stability']:.2f}", f"{r['pac']:.3f}", agr, mark])
         self._fill_tree(self.ev_table, ["k"] + [c[:-2] + " z" for c in zcols] +
-                        ["stability", "PAC", "agreement", "passes"], rows, 100)
+                        ["stability", "PAC", "agreement", "passes (* = preferred)"], rows, 115)
 
         grid = self.prof.set_index("k")[zcols].T
         self.fig_ev.clear()
@@ -830,7 +838,8 @@ class App(tk.Tk):
                                cons_algo, cons_k, missing=self.missing_var.get(),
                                pca=self.pca_var.get() or None, log1p=self.log1p_var.get(),
                                n_rounds=s["n_rounds"], null=s["null"], thresholds=thr,
-                               preset=self.preset_var.get())
+                               preset=self.preset_var.get(),
+                               k_rule=self.rule_var.get())
             save_json(cfg, os.path.join(folder, "session.json"), self.summary)
             save_script(cfg, os.path.join(folder, "replay.py"))
             for name, df in (("indices.csv", self.results), ("stability.csv", self.stab),

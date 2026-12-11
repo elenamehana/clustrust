@@ -60,17 +60,20 @@ def passing_k(prof: pd.DataFrame, **overrides) -> list[int]:
     return crit.loc[crit["passes"], "k"].tolist()
 
 
-def summarize(prof: pd.DataFrame, **overrides) -> dict:
-    """Verdict, reason, best-supported k and the other acceptable k.
+def summarize(prof: pd.DataFrame, rule=None, **overrides) -> dict:
+    """Verdict, reason, preferred k and the passing set.
 
-    PAC is not a pass/fail criterion (the literature gives no cutoff): among the k that pass,
-    the one with the lowest PAC is preferred (Senbabaoglu et al. 2014). The structure is called
-    clear only if that k is unique and is also favoured by most indices.
+    Passing k = at least min_indices indices beat the null, stability and agreement above
+    their minima. The passing set is the primary output; the preferred k is chosen by `rule`
+    (default value('k_rule'), 'z'). Clear structure: one k passes, or the preferred k is unique
+    and also favoured by most indices.
     """
+    rule = rule or value("k_rule")
     p = {**DEFAULTS, **overrides}
     zcols = [c for c in prof.columns if c.endswith("_z")]
     if not (prof[zcols] > p["z"]).to_numpy().any():
         return {"verdict": "No evidence of clusters", "best_k": None, "candidates": [],
+                "rule": rule,
                 "reason": f"No index beats the null data (z > {p['z']}) at any k."}
     crit = criteria(prof, **overrides)
     passing = crit.loc[crit["passes"], "k"].tolist()
@@ -83,56 +86,61 @@ def summarize(prof: pd.DataFrame, **overrides) -> dict:
         msg = "Indices beat the null but no k passes every criterion."
         if detail:
             msg += " Closest: " + "; ".join(detail) + "."
-        return {"verdict": "Weak or ambiguous structure", "reason": msg,
+        return {"verdict": "Weak or ambiguous structure", "reason": msg, "rule": rule,
                 "best_k": None, "candidates": []}
-    sub = prof[prof["k"].isin(passing)].sort_values(["pac", "k"])
-    best = int(sub["k"].iloc[0])
-    pac_unique = len(sub) == 1 or sub["pac"].iloc[0] < sub["pac"].iloc[1]
+    best, unique = _choose(prof, passing, rule)
     votes = {}
     for c in zcols:
         try:
             votes[c[:-2]] = int(prof.loc[prof[c].idxmax(), "k"])
-        except ValueError:      # column has no valid values
+        except ValueError:
             pass
     top_k, top_n = Counter(votes.values()).most_common(1)[0] if votes else (None, 0)
     index_k = top_k if top_n >= p["min_indices"] else None
+    out = {"best_k": best, "candidates": passing, "rule": rule}
     if len(passing) == 1:
-        return {"verdict": "Clear structure", "best_k": best, "candidates": passing,
+        return {**out, "verdict": "Clear structure",
                 "reason": f"k = {best} is the only k that beats the null on at least "
                           f"{p['min_indices']} indices and is stable and consistent across algorithms."}
-    if pac_unique and index_k == best:
+    if unique and index_k == best:
         others = [k for k in passing if k != best]
-        return {"verdict": "Clear structure", "best_k": best, "candidates": passing,
-                "reason": f"k = {best} has the lowest PAC among the k that pass every criterion "
-                          f"and is favoured by most indices. Also acceptable: {others}."}
-    return {"verdict": "Weak or ambiguous structure", "best_k": best, "candidates": passing,
-            "reason": f"Several k pass every criterion: {passing}. Lowest PAC: k = {best}. "
+        return {**out, "verdict": "Clear structure",
+                "reason": f"k = {best} is the preferred k (rule: {rule}) among the k that pass "
+                          f"every criterion and is favoured by most indices. Also acceptable: {others}."}
+    return {**out, "verdict": "Weak or ambiguous structure",
+            "reason": f"Several k pass every criterion: {passing}. Preferred k ({rule}): k = {best}. "
                       "Index favourites: " + ", ".join(f"{n} -> {k}" for n, k in votes.items()) + "."}
-
 
 def decide(prof: pd.DataFrame, **overrides) -> tuple[str, str]:
     """Return (verdict, reason). Thresholds can be overridden."""
     s = summarize(prof, **overrides)
     return s["verdict"], s["reason"]
 
-def pick_k(prof, passing, rule="pac", **overrides):
-    """Preferred k among the passing k under one of four rules (ties go to the smaller k)."""
-    p = {**DEFAULTS, **overrides}
-    if not passing:
-        return None
-    sub = prof[prof["k"].isin(passing)].copy()
-    zcols = [c for c in prof.columns if c.endswith("_z")]
-    if rule == "pac":
-        return int(sub.sort_values(["pac", "k"])["k"].iloc[0])
+RULES = ("z", "pac", "vote", "smallest_stable")
+
+
+def _choose(prof, passing, rule):
+    """(preferred k, is it unique?) among the passing k. Ties go to the smaller k."""
+    sub = prof[prof["k"].isin(passing)]
+    zc = [c for c in prof.columns if c.endswith("_z")]
+    ks = sub["k"].astype(int).to_numpy()
     if rule == "z":
-        sub["m"] = sub[zcols].mean(axis=1)
-        return int(sub.sort_values(["m", "k"], ascending=[False, True])["k"].iloc[0])
-    if rule == "vote":
-        favs = [int(sub.loc[sub[c].idxmax(), "k"]) for c in zcols]
-        top = Counter(favs).most_common()
-        best_n = top[0][1]
-        return min(k for k, n in top if n == best_n)
-    if rule == "smallest_stable":
-        ok = sub[sub["stability"] >= 0.85]
-        return int((ok if len(ok) else sub)["k"].min())
-    raise ValueError(rule)
+        s = sub[zc].mean(axis=1).to_numpy(float)
+    elif rule == "pac":
+        s = -sub["pac"].to_numpy(float)
+    elif rule == "vote":
+        favs = Counter(int(sub.loc[sub[c].idxmax(), "k"]) for c in zc)
+        s = np.array([favs.get(int(k), 0) for k in ks], float)
+    elif rule == "smallest_stable":
+        ok = (sub["stability"] >= 0.85).to_numpy()
+        s = np.where(ok, -ks.astype(float), -np.inf) if ok.any() else -ks.astype(float)
+    else:
+        raise ValueError(f"Unknown k rule: {rule}")
+    tied = np.isclose(s, s.max())
+    return int(ks[tied].min()), int(tied.sum()) == 1
+
+
+def pick_k(prof, passing, rule=None):
+    """Preferred k among the passing k under one rule (None if nothing passes)."""
+    return _choose(prof, passing, rule or value("k_rule"))[0] if passing else None
+

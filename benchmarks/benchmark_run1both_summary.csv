@@ -1,3 +1,0 @@
-scenario,datasets,true k,single indices claim clusters,ClusTrust claims clusters,ClusTrust says clear,median seconds per dataset
-noise_uniform,10,none,10/10 (0.72-1.00),1/10 (0.02-0.40),0/10 (0.00-0.28),280.1
-noise_gaussian,10,none,10/10 (0.72-1.00),0/10 (0.00-0.28),0/10 (0.00-0.28),278.25

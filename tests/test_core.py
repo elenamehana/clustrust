@@ -11,14 +11,14 @@ from clustrust.core.stability import stability, cluster_jaccard, jaccard_band
 from clustrust.io.loaders import numeric_frame, prepare
 from clustrust.core.runner import sweep, stability_sweep
 from clustrust.core.consensus import consensus, pac, point_confidence
-from clustrust.core.calibrate import calibrated_sweep, verdict
+from clustrust.core.calibrate import calibrated_sweep
 from clustrust.io.export import build_config, script_text, save_json
 from clustrust.core.agreement import agreement
 from clustrust.core.tendency import hopkins, tendency_check
 from clustrust.core.profiles import cluster_profiles
-from clustrust.core.evidence import evidence_profile, decide, passing_k, summarize
 from clustrust.core.null import uniform_pca_null
 from clustrust.core.defaults import DEFAULTS, PRESETS, value
+from clustrust.core.evidence import evidence_profile, decide, passing_k, summarize, pick_k
 
 @pytest.fixture
 def easy_data():
@@ -76,20 +76,7 @@ def test_stability_sweep_shape(easy_data):
     res = stability_sweep(easy_data, algorithms=("kmeans",), k_range=range(2, 5), n_rounds=3)
     assert len(res) == 3
     assert res["stability_mean"].between(-1, 1).all()
-    
-def test_null_data_gets_no_clusters_verdict():
-    rng = np.random.default_rng(0)
-    X = rng.normal(size=(300, 3))
-    cal = calibrated_sweep(X, algorithms=("kmeans",), k_range=range(2, 6), n_null=10)
-    assert verdict(cal)[0] == "No evidence of clusters"
-
-
-def test_blobs_get_a_structure_verdict():
-    X, _ = make_blobs(n_samples=300, centers=4, random_state=42)
-    X = StandardScaler().fit_transform(X)
-    cal = calibrated_sweep(X, algorithms=("kmeans",), k_range=range(2, 6), n_null=10)
-    assert verdict(cal)[0] != "No evidence of clusters"
-    
+   
 def test_replay_script_is_valid_python():
     cfg = build_config("data.csv", ["x1", "x2"], "standard", ["kmeans"], 2, 6, 42, 10,
                        "kmeans", 4)
@@ -171,13 +158,6 @@ def test_decide_clear_structure_when_one_k_passes():
                   [4, 1, 1, 1, 0.9, 0.3, 0.9]])
     assert decide(prof)[0] == "Clear structure"
 
-
-def test_decide_ambiguous_when_several_k_pass():
-    prof = _prof([[3, 10, 10, 10, 0.95, 0.05, 0.9],
-                  [4, 10, 10, 10, 0.95, 0.05, 0.9]])
-    assert decide(prof)[0] == "Weak or ambiguous structure"
-
-
 def test_decide_names_the_closest_k_when_none_passes():
     prof = _prof([[3, 10, 10, 10, 0.5, 0.05, 0.9],
                   [4, 1, 1, 1, 0.5, 0.5, 0.5]])
@@ -237,27 +217,13 @@ def test_calibrated_sweep_rejects_unknown_null(easy_data):
         calibrated_sweep(easy_data, algorithms=("kmeans",), k_range=range(2, 4),
                          n_null=2, null="nonsense")
 
-
-def test_decide_ambiguous_when_lowest_pac_is_not_the_index_favourite():
-    prof = _prof([[3, 10, 10, 10, 0.95, 0.02, 0.9],
-                  [4, 9, 9, 20, 0.95, 0.01, 0.9]])      # lowest PAC, but only one index favours it
-    assert decide(prof)[0] == "Weak or ambiguous structure"
-
-
-def test_decide_clear_when_lowest_pac_and_index_majority_agree():
-    prof = _prof([[3, 10, 10, 10, 0.95, 0.02, 0.9],
-                  [4, 12, 12, 9, 0.95, 0.01, 0.9]])
-    s = summarize(prof)
-    assert s["verdict"] == "Clear structure" and s["best_k"] == 4
-
-
 def test_prepare_log1p_transforms_and_rejects_negatives():
     df = pd.DataFrame({"a": [0.0, 10.0, 1000.0], "b": [1.0, 2.0, 3.0]})
     X, _ = prepare(df, scale="none", log1p=True)
     assert X[2, 0] == pytest.approx(np.log1p(1000.0))
     with pytest.raises(ValueError):
         prepare(pd.DataFrame({"a": [-1.0, 2.0]}), log1p=True)
-        
+    
 def test_bands():
     assert silhouette_band(0.8) == "strong" and silhouette_band(0.3) == "weak"
     assert silhouette_band(0.1) == "none"
@@ -278,7 +244,7 @@ def test_replay_script_uses_evidence_profile():
                        thresholds={"z": 2.5, "min_indices": 2, "stability": 0.8, "agreement": 0.8})
     text = script_text(cfg)
     compile(text, "replay.py", "exec")
-    for needle in ("evidence_profile", "summarize", "log1p=True", "both", "2.5", "pca=2"):
+    for needle in ("evidence_profile", "summarize", "log1p=True", "both", "2.5", "pca=2", "RULE"):
         assert needle in text
 
 
@@ -294,3 +260,31 @@ def test_save_json_records_parameter_sources(tmp_path):
 def test_summarize_breaks_pac_ties_towards_the_smaller_k():
     prof = _prof([[4, 10, 10, 10, 0.95, 0.0, 0.9], [3, 10, 10, 10, 0.95, 0.0, 0.9]])
     assert summarize(prof)["best_k"] == 3
+    
+def test_decide_ambiguous_when_several_k_pass():          # identical rows: tie, not unique
+    prof = _prof([[3, 10, 10, 10, 0.95, 0.05, 0.9], [4, 10, 10, 10, 0.95, 0.05, 0.9]])
+    assert decide(prof)[0] == "Weak or ambiguous structure"
+
+def test_decide_ambiguous_when_lowest_pac_is_not_the_index_favourite():
+    prof = _prof([[3, 10, 10, 10, 0.95, 0.02, 0.9], [4, 9, 9, 20, 0.95, 0.01, 0.9]])
+    assert summarize(prof, rule="pac")["verdict"] == "Weak or ambiguous structure"
+
+def test_decide_clear_when_lowest_pac_and_index_majority_agree():
+    prof = _prof([[3, 10, 10, 10, 0.95, 0.02, 0.9], [4, 12, 12, 9, 0.95, 0.01, 0.9]])
+    s = summarize(prof, rule="pac")
+    assert s["verdict"] == "Clear structure" and s["best_k"] == 4
+
+def test_z_rule_picks_highest_mean_z_and_ties_go_to_smaller_k():
+    prof = _prof([[3, 10, 10, 10, 0.95, 0.5, 0.9], [4, 20, 20, 20, 0.95, 0.0, 0.9],
+                  [5, 20, 20, 20, 0.95, 0.0, 0.9]])
+    assert pick_k(prof, [3, 4, 5], "z") == 4
+    assert pick_k(prof, [3, 4, 5], "pac") == 4          # also tied: smaller k
+    assert summarize(prof)["rule"] == "z"
+
+def test_pick_k_rules_and_unknown_rule():
+    prof = _prof([[3, 10, 10, 10, 0.90, 0.02, 0.9], [4, 5, 5, 5, 0.95, 0.01, 0.9]])
+    assert pick_k(prof, [3, 4], "z") == 3 and pick_k(prof, [3, 4], "pac") == 4
+    assert pick_k(prof, [3, 4], "smallest_stable") == 3
+    assert pick_k(prof, [], "z") is None
+    with pytest.raises(ValueError):
+        pick_k(prof, [3, 4], "nonsense")

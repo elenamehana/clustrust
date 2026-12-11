@@ -14,7 +14,7 @@
   - **Calinski–Harabasz:** $k = 3$ (raw score `70.9`, null-calibrated $z = 8.0$)
   - **Davies–Bouldin:** $k = 3$ (raw score `1.389`, null-calibrated $z = 3.9$)
 - **ClusTrust Verdict:** **Clear structure**
-- **Best $k$:** $k = 3$ (Resampling stability = `0.92`, Algorithm agreement = `0.90`, PAC = `0.046`)
+- **Preferred $k$:** $k = 3$ (Resampling stability = `0.92`, Algorithm agreement = `0.90`, PAC = `0.046`)
 - **Passing $k$:** $k = 3$ only (`passes: yes *`; all other $k \in [2, 8]$ failed)
 
 ---

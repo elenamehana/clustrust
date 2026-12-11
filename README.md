@@ -63,8 +63,8 @@ python -m clustrust
    - *literature*: 100 resamples, 100 null sets, both nulls. Much slower
      (roughly an hour on a 2-core laptop for a few hundred rows).
 3. Optional first step: **Check tendency** (Hopkins statistic and dip test).
-4. **Run evidence analysis** gives the verdict, the best-supported k and the table of
-   criteria for every k. Thresholds can be changed and the verdict refreshed with
+4. **Run evidence analysis** gives the verdict,the preferred k (highest mean calibrated z), 
+   and the table of criteria for every k. Thresholds can be changed and the verdict refreshed with 
    **Update verdict**; **Literature defaults** restores the published values.
 5. **Run consensus** builds the final grouping with confidence per point, trust per
    cluster and a profile of what each cluster looks like.
@@ -83,7 +83,7 @@ df = load_csv("examples/overlap_blobs/overlap_blobs.csv")
 X, columns = prepare(df, scale="standard")
 prof, cal = evidence_profile(X, k_range=range(2, 7), n_null=20, n_rounds=20)
 print(prof.round(3))
-print(summarize(prof))   # verdict, reason, best_k, passing k
+print(summarize(prof))   # verdict, reason, preferred k, passing k
 ```
 
 `evidence_profile` with no arguments uses the literature defaults (100 null sets,
@@ -95,8 +95,8 @@ For each k, ClusTrust checks that at least 2 of the 3 indices beat the null (z a
 that stability is at least 0.80 and that agreement between algorithms is at least 0.80.
 
 - No index beats the null at any k: **No evidence of clusters**.
-- Exactly one k passes, or the lowest-PAC k among the passing k is also favoured by
-  most indices: **Clear structure**.
+- Exactly one k passes, or the preferred k (highest mean calibrated z among the passing k) is unique and also
+  favoured by most indices: **Clear structure**.
 - Otherwise: **Weak or ambiguous structure**, with the passing k and the index
   favourites listed.
 
@@ -140,9 +140,8 @@ thresholds change. These are sanity checks with small samples, not validated err
 - Numeric data only; the interface limits consensus to 2000 rows.
 - The verdict depends on adjustable thresholds, some of which are literature values
   applied by analogy.
-- The evidence profile is best read as a set of plausible k with reasons, not as a
-  point estimate of k. When several k pass, the best-supported k is the coarsest
-  by PAC tie-break.
+- The evidence profile is best read as a set of plausible k with reasons, not as a point estimate of k.
+  When several k pass, the preferred k is selected by the highest mean calibrated z-score.
 - Stability and consensus can look convincing on structureless data; only the null
   calibration exposes this.
 

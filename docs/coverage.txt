@@ -2,16 +2,11 @@
 platform win32 -- Python 3.12.4, pytest-7.4.4, pluggy-1.7.0
 rootdir: C:\Users\ABM\Documents\clustrust
 plugins: anyio-4.2.0, cov-7.1.0
-collected 25 items
+collected 41 items
 
-tests\test_core.py .........................                             [100%]
+tests\test_core.py ........................................              [ 97%]
+tests\test_readme.py .                                                   [100%]
 
-============================== warnings summary ===============================
-tests/test_core.py: 338 warnings
-  C:\Users\ABM\anaconda3\Lib\site-packages\sklearn\cluster\_kmeans.py:1446: UserWarning: KMeans is known to have a memory leak on Windows with MKL, when there are less chunks than available threads. You can avoid it by setting the environment variable OMP_NUM_THREADS=1.
-    warnings.warn(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.12.4-final-0 _______________
 
@@ -20,15 +15,18 @@ Name                               Stmts   Miss  Cover   Missing
 src\clustrust\core\__init__.py         0      0   100%
 src\clustrust\core\agreement.py       11      0   100%
 src\clustrust\core\algorithms.py      13      0   100%
-src\clustrust\core\calibrate.py       29      1    97%   46
-src\clustrust\core\consensus.py       32      1    97%   48
-src\clustrust\core\evidence.py        49      1    98%   30
-src\clustrust\core\indices.py          4      0   100%
-src\clustrust\core\null.py             5      0   100%
+src\clustrust\core\calibrate.py       35      0   100%
+src\clustrust\core\consensus.py       33      0   100%
+src\clustrust\core\defaults.py         4      0   100%
+src\clustrust\core\evidence.py        99      5    95%   39, 96-97, 132-133
+src\clustrust\core\indices.py         12      1    92%   23
+src\clustrust\core\null.py            13      0   100%
 src\clustrust\core\profiles.py        10      0   100%
 src\clustrust\core\runner.py          18      0   100%
-src\clustrust\core\stability.py       33      0   100%
+src\clustrust\core\stability.py       44      0   100%
 src\clustrust\core\tendency.py        28      2    93%   35-36
+src\clustrust\io\export.py            40      4    90%   17-18, 124-125
+src\clustrust\io\loaders.py           38      6    84%   22, 24, 29, 40, 42, 52
 ----------------------------------------------------------------
-TOTAL                                232      5    98%
-================ 25 passed, 338 warnings in 277.42s (0:04:37) =================
+TOTAL                                398     18    95%
+======================= 41 passed in 213.60s (0:03:33) ========================

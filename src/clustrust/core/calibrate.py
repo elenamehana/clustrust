@@ -52,22 +52,3 @@ def calibrated_sweep(X, algorithms=ALGORITHMS, k_range=range(2, 9), n_null: int 
                 out[c + "_z"] = np.minimum(out[c + "_z"], tab[c + "_z"])
     return out
 
-
-def verdict(cal: pd.DataFrame, threshold: float = 2.0) -> tuple[str, str]:
-    """Indices-only verdict from the calibrated table (older version).
-    It didn't use stability, PAC, or agreement. The current one is found in
-    evidence.summarize and decide which is used in this software.
-    """
-    zcols = [c + "_z" for c in INDEX_COLS]
-    by_k = cal.groupby("k")[zcols].mean()
-    beating = by_k > threshold
-    if not beating.to_numpy().any():
-        return ("No evidence of clusters",
-                f"No index beats the null data (z > {threshold}) at any k.")
-    best = {c: int(by_k[c].idxmax()) for c in zcols if beating[c].any()}
-    if len(set(best.values())) == 1:
-        k = next(iter(best.values()))
-        return ("Clear structure", f"All indices that beat the null agree on k = {k}.")
-    return ("Weak or ambiguous structure",
-            "Indices beat the null but disagree on k: "
-            + ", ".join(f"{c[:-2]} -> {k}" for c, k in best.items()))

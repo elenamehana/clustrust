@@ -29,7 +29,8 @@
     },
     "preset": "literature",
     "consensus_algorithm": "kmeans",
-    "consensus_k": 4
+    "consensus_k": 4,
+    "k_rule": "z"
   },
   "parameters": {
     "z": {
@@ -96,6 +97,16 @@
     }
   },
   "verdict": {
+    "label": "Clear structure",
+    "reason": "k = 3 is the preferred k (rule: z) among the k that pass every criterion and is favoured by most indices. Also acceptable: [4, 5].",
+    "best_k": 3,
+    "candidates": [
+      3,
+      4,
+      5
+    ]
+  },
+  "verdict_previous_pac_rule": {
     "label": "Weak or ambiguous structure",
     "reason": "Several k pass every criterion: [3, 4, 5]. Lowest PAC: k = 4. Index favourites: silhouette -> 3, calinski_harabasz -> 3, davies_bouldin -> 3.",
     "best_k": 4,

@@ -26,7 +26,7 @@ def default_thresholds() -> dict:
 
 def build_config(csv_path, columns, scale, algorithms, kmin, kmax, seed, n_null,
                  cons_algo, cons_k, missing="drop", pca=None, log1p=False,
-                 n_rounds=None, null=None, thresholds=None, preset=None) -> dict:
+                 n_rounds=None, null=None, thresholds=None, preset=None,  k_rule=None) -> dict:
     return {"csv_path": csv_path, "columns": list(columns), "scale": scale,
             "missing": missing, "pca": pca, "log1p": log1p,
             "algorithms": list(algorithms), "k_min": kmin, "k_max": kmax, "seed": seed,
@@ -35,14 +35,15 @@ def build_config(csv_path, columns, scale, algorithms, kmin, kmax, seed, n_null,
             "null": value("null_model") if null is None else null,
             "thresholds": dict(thresholds) if thresholds else default_thresholds(),
             "preset": preset,
-            "consensus_algorithm": cons_algo, "consensus_k": cons_k}
+            "k_rule": value("k_rule") if k_rule is None else k_rule,
+           "consensus_algorithm": cons_algo, "consensus_k": cons_k}
 
 
 def parameter_provenance(used: dict) -> dict:
     """For each adjustable parameter: the value used, the default, and where the default comes from."""
     names = {"z": "z_cutoff", "min_indices": "min_indices", "stability": "stability_ari",
              "agreement": "agreement_ari", "n_rounds": "n_rounds", "n_null": "n_null",
-             "null": "null_model", "subsample_fraction": "subsample_fraction"}
+             "null": "null_model", "subsample_fraction": "subsample_fraction", "k_rule": "k_rule"}
     out = {}
     for key, dname in names.items():
         d = DEFAULTS[dname]
@@ -54,7 +55,8 @@ def parameter_provenance(used: dict) -> dict:
 def save_json(config: dict, path: str, summary=None) -> None:
     used = {**config.get("thresholds", {}), "n_rounds": config.get("n_rounds"),
             "n_null": config.get("n_null"), "null": config.get("null"),
-            "subsample_fraction": value("subsample_fraction")}
+            "subsample_fraction": value("subsample_fraction"),
+            "k_rule": config.get("k_rule")}
     report = {"created": datetime.now().isoformat(timespec="seconds"),
               "settings": config, "parameters": parameter_provenance(used),
               "environment": environment()}
@@ -89,6 +91,7 @@ NULL_MODEL = {c.get("null", value("null_model"))!r}
 THRESHOLDS = {thr!r}
 CONS_ALGO = {c["consensus_algorithm"]!r}
 CONS_K = {c["consensus_k"]!r}
+RULE = {c.get("k_rule", value("k_rule"))!r}
 
 df = load_csv({c["csv_path"]!r})
 X, columns = prepare(df, scale={c["scale"]!r}, missing={c.get("missing", "drop")!r}, pca={c.get("pca")!r}, log1p={c.get("log1p", False)!r})
@@ -104,7 +107,7 @@ prof, cal = evidence_profile(X, ALGORITHMS, K_RANGE, n_null=N_NULL, n_rounds=N_R
                              seed=SEED, cons_algo=CONS_ALGO, null=NULL_MODEL)
 prof.to_csv("evidence_profile.csv", index=False)
 cal.to_csv("calibrated.csv", index=False)
-summary = summarize(prof, **THRESHOLDS)
+summary = summarize(prof, rule=RULE, **THRESHOLDS)
 print("Verdict:", summary["verdict"], "| best k:", summary["best_k"], "| passing:", summary["candidates"])
 print(summary["reason"])
 

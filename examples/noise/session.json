@@ -29,7 +29,8 @@
     },
     "preset": "literature",
     "consensus_algorithm": "kmeans",
-    "consensus_k": 3
+    "consensus_k": 3,
+    "k_rule": "z"
   },
   "parameters": {
     "z": {
@@ -96,6 +97,12 @@
     }
   },
   "verdict": {
+    "label": "No evidence of clusters",
+    "reason": "No index beats the null data (z > 2.0) at any k.",
+    "best_k": null,
+    "candidates": []
+  },
+  "verdict_previous_pac_rule": {
     "label": "No evidence of clusters",
     "reason": "No index beats the null data (z > 2.0) at any k.",
     "best_k": null,

@@ -1,0 +1,1 @@
+Initial 10-dataset-per-scenario benchmark run using --null gaussian only, retained as evidence that the Gaussian null alone flags uniform noise as structured (10/10), motivating the default "both" null setting.

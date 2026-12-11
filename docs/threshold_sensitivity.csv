@@ -1,112 +1,4 @@
 dataset,z,stability,agreement,verdict,best_k,passing
-wine,1.5,0.65,0.65,Clear structure,3.0,3;4
-wine,1.5,0.65,0.8,Clear structure,3.0,3
-wine,1.5,0.65,0.9,Clear structure,3.0,3
-wine,1.5,0.8,0.65,Clear structure,3.0,3
-wine,1.5,0.8,0.8,Clear structure,3.0,3
-wine,1.5,0.8,0.9,Clear structure,3.0,3
-wine,1.5,0.9,0.65,Clear structure,3.0,3
-wine,1.5,0.9,0.8,Clear structure,3.0,3
-wine,1.5,0.9,0.9,Clear structure,3.0,3
-wine,2.0,0.65,0.65,Clear structure,3.0,3;4
-wine,2.0,0.65,0.8,Clear structure,3.0,3
-wine,2.0,0.65,0.9,Clear structure,3.0,3
-wine,2.0,0.8,0.65,Clear structure,3.0,3
-wine,2.0,0.8,0.8,Clear structure,3.0,3
-wine,2.0,0.8,0.9,Clear structure,3.0,3
-wine,2.0,0.9,0.65,Clear structure,3.0,3
-wine,2.0,0.9,0.8,Clear structure,3.0,3
-wine,2.0,0.9,0.9,Clear structure,3.0,3
-wine,3.0,0.65,0.65,Clear structure,3.0,3;4
-wine,3.0,0.65,0.8,Clear structure,3.0,3
-wine,3.0,0.65,0.9,Clear structure,3.0,3
-wine,3.0,0.8,0.65,Clear structure,3.0,3
-wine,3.0,0.8,0.8,Clear structure,3.0,3
-wine,3.0,0.8,0.9,Clear structure,3.0,3
-wine,3.0,0.9,0.65,Clear structure,3.0,3
-wine,3.0,0.9,0.8,Clear structure,3.0,3
-wine,3.0,0.9,0.9,Clear structure,3.0,3
-wine_shuffled,1.5,0.65,0.65,No evidence of clusters,,
-wine_shuffled,1.5,0.65,0.8,No evidence of clusters,,
-wine_shuffled,1.5,0.65,0.9,No evidence of clusters,,
-wine_shuffled,1.5,0.8,0.65,No evidence of clusters,,
-wine_shuffled,1.5,0.8,0.8,No evidence of clusters,,
-wine_shuffled,1.5,0.8,0.9,No evidence of clusters,,
-wine_shuffled,1.5,0.9,0.65,No evidence of clusters,,
-wine_shuffled,1.5,0.9,0.8,No evidence of clusters,,
-wine_shuffled,1.5,0.9,0.9,No evidence of clusters,,
-wine_shuffled,2.0,0.65,0.65,No evidence of clusters,,
-wine_shuffled,2.0,0.65,0.8,No evidence of clusters,,
-wine_shuffled,2.0,0.65,0.9,No evidence of clusters,,
-wine_shuffled,2.0,0.8,0.65,No evidence of clusters,,
-wine_shuffled,2.0,0.8,0.8,No evidence of clusters,,
-wine_shuffled,2.0,0.8,0.9,No evidence of clusters,,
-wine_shuffled,2.0,0.9,0.65,No evidence of clusters,,
-wine_shuffled,2.0,0.9,0.8,No evidence of clusters,,
-wine_shuffled,2.0,0.9,0.9,No evidence of clusters,,
-wine_shuffled,3.0,0.65,0.65,No evidence of clusters,,
-wine_shuffled,3.0,0.65,0.8,No evidence of clusters,,
-wine_shuffled,3.0,0.65,0.9,No evidence of clusters,,
-wine_shuffled,3.0,0.8,0.65,No evidence of clusters,,
-wine_shuffled,3.0,0.8,0.8,No evidence of clusters,,
-wine_shuffled,3.0,0.8,0.9,No evidence of clusters,,
-wine_shuffled,3.0,0.9,0.65,No evidence of clusters,,
-wine_shuffled,3.0,0.9,0.8,No evidence of clusters,,
-wine_shuffled,3.0,0.9,0.9,No evidence of clusters,,
-wholesale,1.5,0.65,0.65,Weak or ambiguous structure,,
-wholesale,1.5,0.65,0.8,Weak or ambiguous structure,,
-wholesale,1.5,0.65,0.9,Weak or ambiguous structure,,
-wholesale,1.5,0.8,0.65,Weak or ambiguous structure,,
-wholesale,1.5,0.8,0.8,Weak or ambiguous structure,,
-wholesale,1.5,0.8,0.9,Weak or ambiguous structure,,
-wholesale,1.5,0.9,0.65,Weak or ambiguous structure,,
-wholesale,1.5,0.9,0.8,Weak or ambiguous structure,,
-wholesale,1.5,0.9,0.9,Weak or ambiguous structure,,
-wholesale,2.0,0.65,0.65,Weak or ambiguous structure,,
-wholesale,2.0,0.65,0.8,Weak or ambiguous structure,,
-wholesale,2.0,0.65,0.9,Weak or ambiguous structure,,
-wholesale,2.0,0.8,0.65,Weak or ambiguous structure,,
-wholesale,2.0,0.8,0.8,Weak or ambiguous structure,,
-wholesale,2.0,0.8,0.9,Weak or ambiguous structure,,
-wholesale,2.0,0.9,0.65,Weak or ambiguous structure,,
-wholesale,2.0,0.9,0.8,Weak or ambiguous structure,,
-wholesale,2.0,0.9,0.9,Weak or ambiguous structure,,
-wholesale,3.0,0.65,0.65,Weak or ambiguous structure,,
-wholesale,3.0,0.65,0.8,Weak or ambiguous structure,,
-wholesale,3.0,0.65,0.9,Weak or ambiguous structure,,
-wholesale,3.0,0.8,0.65,Weak or ambiguous structure,,
-wholesale,3.0,0.8,0.8,Weak or ambiguous structure,,
-wholesale,3.0,0.8,0.9,Weak or ambiguous structure,,
-wholesale,3.0,0.9,0.65,Weak or ambiguous structure,,
-wholesale,3.0,0.9,0.8,Weak or ambiguous structure,,
-wholesale,3.0,0.9,0.9,Weak or ambiguous structure,,
-noise_uniform,1.5,0.65,0.65,No evidence of clusters,,
-noise_uniform,1.5,0.65,0.8,No evidence of clusters,,
-noise_uniform,1.5,0.65,0.9,No evidence of clusters,,
-noise_uniform,1.5,0.8,0.65,No evidence of clusters,,
-noise_uniform,1.5,0.8,0.8,No evidence of clusters,,
-noise_uniform,1.5,0.8,0.9,No evidence of clusters,,
-noise_uniform,1.5,0.9,0.65,No evidence of clusters,,
-noise_uniform,1.5,0.9,0.8,No evidence of clusters,,
-noise_uniform,1.5,0.9,0.9,No evidence of clusters,,
-noise_uniform,2.0,0.65,0.65,No evidence of clusters,,
-noise_uniform,2.0,0.65,0.8,No evidence of clusters,,
-noise_uniform,2.0,0.65,0.9,No evidence of clusters,,
-noise_uniform,2.0,0.8,0.65,No evidence of clusters,,
-noise_uniform,2.0,0.8,0.8,No evidence of clusters,,
-noise_uniform,2.0,0.8,0.9,No evidence of clusters,,
-noise_uniform,2.0,0.9,0.65,No evidence of clusters,,
-noise_uniform,2.0,0.9,0.8,No evidence of clusters,,
-noise_uniform,2.0,0.9,0.9,No evidence of clusters,,
-noise_uniform,3.0,0.65,0.65,No evidence of clusters,,
-noise_uniform,3.0,0.65,0.8,No evidence of clusters,,
-noise_uniform,3.0,0.65,0.9,No evidence of clusters,,
-noise_uniform,3.0,0.8,0.65,No evidence of clusters,,
-noise_uniform,3.0,0.8,0.8,No evidence of clusters,,
-noise_uniform,3.0,0.8,0.9,No evidence of clusters,,
-noise_uniform,3.0,0.9,0.65,No evidence of clusters,,
-noise_uniform,3.0,0.9,0.8,No evidence of clusters,,
-noise_uniform,3.0,0.9,0.9,No evidence of clusters,,
 noise,1.5,0.65,0.65,No evidence of clusters,,
 noise,1.5,0.65,0.8,No evidence of clusters,,
 noise,1.5,0.65,0.9,No evidence of clusters,,
@@ -134,57 +26,165 @@ noise,3.0,0.8,0.9,No evidence of clusters,,
 noise,3.0,0.9,0.65,No evidence of clusters,,
 noise,3.0,0.9,0.8,No evidence of clusters,,
 noise,3.0,0.9,0.9,No evidence of clusters,,
-overlap_blobs,1.5,0.65,0.65,Weak or ambiguous structure,2.0,2;3;4;5
-overlap_blobs,1.5,0.65,0.8,Weak or ambiguous structure,4.0,3;4;5
-overlap_blobs,1.5,0.65,0.9,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,1.5,0.8,0.65,Weak or ambiguous structure,2.0,2;3;4;5
-overlap_blobs,1.5,0.8,0.8,Weak or ambiguous structure,4.0,3;4;5
-overlap_blobs,1.5,0.8,0.9,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,1.5,0.9,0.65,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,1.5,0.9,0.8,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,1.5,0.9,0.9,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,2.0,0.65,0.65,Weak or ambiguous structure,2.0,2;3;4;5
-overlap_blobs,2.0,0.65,0.8,Weak or ambiguous structure,4.0,3;4;5
-overlap_blobs,2.0,0.65,0.9,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,2.0,0.8,0.65,Weak or ambiguous structure,2.0,2;3;4;5
-overlap_blobs,2.0,0.8,0.8,Weak or ambiguous structure,4.0,3;4;5
-overlap_blobs,2.0,0.8,0.9,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,2.0,0.9,0.65,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,2.0,0.9,0.8,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,2.0,0.9,0.9,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,3.0,0.65,0.65,Weak or ambiguous structure,2.0,2;3;4;5
-overlap_blobs,3.0,0.65,0.8,Weak or ambiguous structure,4.0,3;4;5
-overlap_blobs,3.0,0.65,0.9,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,3.0,0.8,0.65,Weak or ambiguous structure,2.0,2;3;4;5
-overlap_blobs,3.0,0.8,0.8,Weak or ambiguous structure,4.0,3;4;5
-overlap_blobs,3.0,0.8,0.9,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,3.0,0.9,0.65,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,3.0,0.9,0.8,Weak or ambiguous structure,4.0,3;4
-overlap_blobs,3.0,0.9,0.9,Weak or ambiguous structure,4.0,3;4
-gene_expression,1.5,0.65,0.65,Weak or ambiguous structure,3.0,3;4;5;6;7;8
-gene_expression,1.5,0.65,0.8,Weak or ambiguous structure,3.0,3;4;5;6;7;8
-gene_expression,1.5,0.65,0.9,Weak or ambiguous structure,3.0,3;4;6
-gene_expression,1.5,0.8,0.65,Weak or ambiguous structure,3.0,3;4;5;6;7;8
-gene_expression,1.5,0.8,0.8,Weak or ambiguous structure,3.0,3;4;5;6;7;8
-gene_expression,1.5,0.8,0.9,Weak or ambiguous structure,3.0,3;4;6
-gene_expression,1.5,0.9,0.65,Weak or ambiguous structure,4.0,4;5;6;7
-gene_expression,1.5,0.9,0.8,Weak or ambiguous structure,4.0,4;5;6;7
-gene_expression,1.5,0.9,0.9,Weak or ambiguous structure,4.0,4;6
-gene_expression,2.0,0.65,0.65,Weak or ambiguous structure,3.0,3;4;5;6;7;8
-gene_expression,2.0,0.65,0.8,Weak or ambiguous structure,3.0,3;4;5;6;7;8
-gene_expression,2.0,0.65,0.9,Weak or ambiguous structure,3.0,3;4;6
-gene_expression,2.0,0.8,0.65,Weak or ambiguous structure,3.0,3;4;5;6;7;8
-gene_expression,2.0,0.8,0.8,Weak or ambiguous structure,3.0,3;4;5;6;7;8
-gene_expression,2.0,0.8,0.9,Weak or ambiguous structure,3.0,3;4;6
-gene_expression,2.0,0.9,0.65,Weak or ambiguous structure,4.0,4;5;6;7
-gene_expression,2.0,0.9,0.8,Weak or ambiguous structure,4.0,4;5;6;7
-gene_expression,2.0,0.9,0.9,Weak or ambiguous structure,4.0,4;6
-gene_expression,3.0,0.65,0.65,Weak or ambiguous structure,3.0,3;4;5;6;7;8
-gene_expression,3.0,0.65,0.8,Weak or ambiguous structure,3.0,3;4;5;6;7;8
-gene_expression,3.0,0.65,0.9,Weak or ambiguous structure,3.0,3;4;6
-gene_expression,3.0,0.8,0.65,Weak or ambiguous structure,3.0,3;4;5;6;7;8
-gene_expression,3.0,0.8,0.8,Weak or ambiguous structure,3.0,3;4;5;6;7;8
-gene_expression,3.0,0.8,0.9,Weak or ambiguous structure,3.0,3;4;6
-gene_expression,3.0,0.9,0.65,Weak or ambiguous structure,4.0,4;5;6;7
-gene_expression,3.0,0.9,0.8,Weak or ambiguous structure,4.0,4;5;6;7
-gene_expression,3.0,0.9,0.9,Weak or ambiguous structure,4.0,4;6
+noise_uniform,1.5,0.65,0.65,No evidence of clusters,,
+noise_uniform,1.5,0.65,0.8,No evidence of clusters,,
+noise_uniform,1.5,0.65,0.9,No evidence of clusters,,
+noise_uniform,1.5,0.8,0.65,No evidence of clusters,,
+noise_uniform,1.5,0.8,0.8,No evidence of clusters,,
+noise_uniform,1.5,0.8,0.9,No evidence of clusters,,
+noise_uniform,1.5,0.9,0.65,No evidence of clusters,,
+noise_uniform,1.5,0.9,0.8,No evidence of clusters,,
+noise_uniform,1.5,0.9,0.9,No evidence of clusters,,
+noise_uniform,2.0,0.65,0.65,No evidence of clusters,,
+noise_uniform,2.0,0.65,0.8,No evidence of clusters,,
+noise_uniform,2.0,0.65,0.9,No evidence of clusters,,
+noise_uniform,2.0,0.8,0.65,No evidence of clusters,,
+noise_uniform,2.0,0.8,0.8,No evidence of clusters,,
+noise_uniform,2.0,0.8,0.9,No evidence of clusters,,
+noise_uniform,2.0,0.9,0.65,No evidence of clusters,,
+noise_uniform,2.0,0.9,0.8,No evidence of clusters,,
+noise_uniform,2.0,0.9,0.9,No evidence of clusters,,
+noise_uniform,3.0,0.65,0.65,No evidence of clusters,,
+noise_uniform,3.0,0.65,0.8,No evidence of clusters,,
+noise_uniform,3.0,0.65,0.9,No evidence of clusters,,
+noise_uniform,3.0,0.8,0.65,No evidence of clusters,,
+noise_uniform,3.0,0.8,0.8,No evidence of clusters,,
+noise_uniform,3.0,0.8,0.9,No evidence of clusters,,
+noise_uniform,3.0,0.9,0.65,No evidence of clusters,,
+noise_uniform,3.0,0.9,0.8,No evidence of clusters,,
+noise_uniform,3.0,0.9,0.9,No evidence of clusters,,
+overlap_blobs,1.5,0.65,0.65,Clear structure,3.0,2;3;4;5
+overlap_blobs,1.5,0.65,0.8,Clear structure,3.0,3;4;5
+overlap_blobs,1.5,0.65,0.9,Clear structure,3.0,3;4
+overlap_blobs,1.5,0.8,0.65,Clear structure,3.0,2;3;4;5
+overlap_blobs,1.5,0.8,0.8,Clear structure,3.0,3;4;5
+overlap_blobs,1.5,0.8,0.9,Clear structure,3.0,3;4
+overlap_blobs,1.5,0.9,0.65,Clear structure,3.0,3;4
+overlap_blobs,1.5,0.9,0.8,Clear structure,3.0,3;4
+overlap_blobs,1.5,0.9,0.9,Clear structure,3.0,3;4
+overlap_blobs,2.0,0.65,0.65,Clear structure,3.0,2;3;4;5
+overlap_blobs,2.0,0.65,0.8,Clear structure,3.0,3;4;5
+overlap_blobs,2.0,0.65,0.9,Clear structure,3.0,3;4
+overlap_blobs,2.0,0.8,0.65,Clear structure,3.0,2;3;4;5
+overlap_blobs,2.0,0.8,0.8,Clear structure,3.0,3;4;5
+overlap_blobs,2.0,0.8,0.9,Clear structure,3.0,3;4
+overlap_blobs,2.0,0.9,0.65,Clear structure,3.0,3;4
+overlap_blobs,2.0,0.9,0.8,Clear structure,3.0,3;4
+overlap_blobs,2.0,0.9,0.9,Clear structure,3.0,3;4
+overlap_blobs,3.0,0.65,0.65,Clear structure,3.0,2;3;4;5
+overlap_blobs,3.0,0.65,0.8,Clear structure,3.0,3;4;5
+overlap_blobs,3.0,0.65,0.9,Clear structure,3.0,3;4
+overlap_blobs,3.0,0.8,0.65,Clear structure,3.0,2;3;4;5
+overlap_blobs,3.0,0.8,0.8,Clear structure,3.0,3;4;5
+overlap_blobs,3.0,0.8,0.9,Clear structure,3.0,3;4
+overlap_blobs,3.0,0.9,0.65,Clear structure,3.0,3;4
+overlap_blobs,3.0,0.9,0.8,Clear structure,3.0,3;4
+overlap_blobs,3.0,0.9,0.9,Clear structure,3.0,3;4
+wine,1.5,0.65,0.65,Clear structure,3.0,3;4
+wine,1.5,0.65,0.8,Clear structure,3.0,3
+wine,1.5,0.65,0.9,Clear structure,3.0,3
+wine,1.5,0.8,0.65,Clear structure,3.0,3
+wine,1.5,0.8,0.8,Clear structure,3.0,3
+wine,1.5,0.8,0.9,Clear structure,3.0,3
+wine,1.5,0.9,0.65,Clear structure,3.0,3
+wine,1.5,0.9,0.8,Clear structure,3.0,3
+wine,1.5,0.9,0.9,Clear structure,3.0,3
+wine,2.0,0.65,0.65,Clear structure,3.0,3;4
+wine,2.0,0.65,0.8,Clear structure,3.0,3
+wine,2.0,0.65,0.9,Clear structure,3.0,3
+wine,2.0,0.8,0.65,Clear structure,3.0,3
+wine,2.0,0.8,0.8,Clear structure,3.0,3
+wine,2.0,0.8,0.9,Clear structure,3.0,3
+wine,2.0,0.9,0.65,Clear structure,3.0,3
+wine,2.0,0.9,0.8,Clear structure,3.0,3
+wine,2.0,0.9,0.9,Clear structure,3.0,3
+wine,3.0,0.65,0.65,Clear structure,3.0,3;4
+wine,3.0,0.65,0.8,Clear structure,3.0,3
+wine,3.0,0.65,0.9,Clear structure,3.0,3
+wine,3.0,0.8,0.65,Clear structure,3.0,3
+wine,3.0,0.8,0.8,Clear structure,3.0,3
+wine,3.0,0.8,0.9,Clear structure,3.0,3
+wine,3.0,0.9,0.65,Clear structure,3.0,3
+wine,3.0,0.9,0.8,Clear structure,3.0,3
+wine,3.0,0.9,0.9,Clear structure,3.0,3
+wholesale,1.5,0.65,0.65,Weak or ambiguous structure,,
+wholesale,1.5,0.65,0.8,Weak or ambiguous structure,,
+wholesale,1.5,0.65,0.9,Weak or ambiguous structure,,
+wholesale,1.5,0.8,0.65,Weak or ambiguous structure,,
+wholesale,1.5,0.8,0.8,Weak or ambiguous structure,,
+wholesale,1.5,0.8,0.9,Weak or ambiguous structure,,
+wholesale,1.5,0.9,0.65,Weak or ambiguous structure,,
+wholesale,1.5,0.9,0.8,Weak or ambiguous structure,,
+wholesale,1.5,0.9,0.9,Weak or ambiguous structure,,
+wholesale,2.0,0.65,0.65,Weak or ambiguous structure,,
+wholesale,2.0,0.65,0.8,Weak or ambiguous structure,,
+wholesale,2.0,0.65,0.9,Weak or ambiguous structure,,
+wholesale,2.0,0.8,0.65,Weak or ambiguous structure,,
+wholesale,2.0,0.8,0.8,Weak or ambiguous structure,,
+wholesale,2.0,0.8,0.9,Weak or ambiguous structure,,
+wholesale,2.0,0.9,0.65,Weak or ambiguous structure,,
+wholesale,2.0,0.9,0.8,Weak or ambiguous structure,,
+wholesale,2.0,0.9,0.9,Weak or ambiguous structure,,
+wholesale,3.0,0.65,0.65,Weak or ambiguous structure,,
+wholesale,3.0,0.65,0.8,Weak or ambiguous structure,,
+wholesale,3.0,0.65,0.9,Weak or ambiguous structure,,
+wholesale,3.0,0.8,0.65,Weak or ambiguous structure,,
+wholesale,3.0,0.8,0.8,Weak or ambiguous structure,,
+wholesale,3.0,0.8,0.9,Weak or ambiguous structure,,
+wholesale,3.0,0.9,0.65,Weak or ambiguous structure,,
+wholesale,3.0,0.9,0.8,Weak or ambiguous structure,,
+wholesale,3.0,0.9,0.9,Weak or ambiguous structure,,
+gene_expression,1.5,0.65,0.65,Weak or ambiguous structure,7.0,3;4;5;6;7;8
+gene_expression,1.5,0.65,0.8,Weak or ambiguous structure,7.0,3;4;5;6;7;8
+gene_expression,1.5,0.65,0.9,Clear structure,6.0,3;4;6
+gene_expression,1.5,0.8,0.65,Weak or ambiguous structure,7.0,3;4;5;6;7;8
+gene_expression,1.5,0.8,0.8,Weak or ambiguous structure,7.0,3;4;5;6;7;8
+gene_expression,1.5,0.8,0.9,Clear structure,6.0,3;4;6
+gene_expression,1.5,0.9,0.65,Weak or ambiguous structure,7.0,4;5;6;7
+gene_expression,1.5,0.9,0.8,Weak or ambiguous structure,7.0,4;5;6;7
+gene_expression,1.5,0.9,0.9,Clear structure,6.0,4;6
+gene_expression,2.0,0.65,0.65,Weak or ambiguous structure,7.0,3;4;5;6;7;8
+gene_expression,2.0,0.65,0.8,Weak or ambiguous structure,7.0,3;4;5;6;7;8
+gene_expression,2.0,0.65,0.9,Clear structure,6.0,3;4;6
+gene_expression,2.0,0.8,0.65,Weak or ambiguous structure,7.0,3;4;5;6;7;8
+gene_expression,2.0,0.8,0.8,Weak or ambiguous structure,7.0,3;4;5;6;7;8
+gene_expression,2.0,0.8,0.9,Clear structure,6.0,3;4;6
+gene_expression,2.0,0.9,0.65,Weak or ambiguous structure,7.0,4;5;6;7
+gene_expression,2.0,0.9,0.8,Weak or ambiguous structure,7.0,4;5;6;7
+gene_expression,2.0,0.9,0.9,Clear structure,6.0,4;6
+gene_expression,3.0,0.65,0.65,Weak or ambiguous structure,7.0,3;4;5;6;7;8
+gene_expression,3.0,0.65,0.8,Weak or ambiguous structure,7.0,3;4;5;6;7;8
+gene_expression,3.0,0.65,0.9,Clear structure,6.0,3;4;6
+gene_expression,3.0,0.8,0.65,Weak or ambiguous structure,7.0,3;4;5;6;7;8
+gene_expression,3.0,0.8,0.8,Weak or ambiguous structure,7.0,3;4;5;6;7;8
+gene_expression,3.0,0.8,0.9,Clear structure,6.0,3;4;6
+gene_expression,3.0,0.9,0.65,Weak or ambiguous structure,7.0,4;5;6;7
+gene_expression,3.0,0.9,0.8,Weak or ambiguous structure,7.0,4;5;6;7
+gene_expression,3.0,0.9,0.9,Clear structure,6.0,4;6
+wine_shuffled,1.5,0.65,0.65,No evidence of clusters,,
+wine_shuffled,1.5,0.65,0.8,No evidence of clusters,,
+wine_shuffled,1.5,0.65,0.9,No evidence of clusters,,
+wine_shuffled,1.5,0.8,0.65,No evidence of clusters,,
+wine_shuffled,1.5,0.8,0.8,No evidence of clusters,,
+wine_shuffled,1.5,0.8,0.9,No evidence of clusters,,
+wine_shuffled,1.5,0.9,0.65,No evidence of clusters,,
+wine_shuffled,1.5,0.9,0.8,No evidence of clusters,,
+wine_shuffled,1.5,0.9,0.9,No evidence of clusters,,
+wine_shuffled,2.0,0.65,0.65,No evidence of clusters,,
+wine_shuffled,2.0,0.65,0.8,No evidence of clusters,,
+wine_shuffled,2.0,0.65,0.9,No evidence of clusters,,
+wine_shuffled,2.0,0.8,0.65,No evidence of clusters,,
+wine_shuffled,2.0,0.8,0.8,No evidence of clusters,,
+wine_shuffled,2.0,0.8,0.9,No evidence of clusters,,
+wine_shuffled,2.0,0.9,0.65,No evidence of clusters,,
+wine_shuffled,2.0,0.9,0.8,No evidence of clusters,,
+wine_shuffled,2.0,0.9,0.9,No evidence of clusters,,
+wine_shuffled,3.0,0.65,0.65,No evidence of clusters,,
+wine_shuffled,3.0,0.65,0.8,No evidence of clusters,,
+wine_shuffled,3.0,0.65,0.9,No evidence of clusters,,
+wine_shuffled,3.0,0.8,0.65,No evidence of clusters,,
+wine_shuffled,3.0,0.8,0.8,No evidence of clusters,,
+wine_shuffled,3.0,0.8,0.9,No evidence of clusters,,
+wine_shuffled,3.0,0.9,0.65,No evidence of clusters,,
+wine_shuffled,3.0,0.9,0.8,No evidence of clusters,,
+wine_shuffled,3.0,0.9,0.9,No evidence of clusters,,

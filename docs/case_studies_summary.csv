@@ -1,8 +1,8 @@
 dataset,rows,features,preset,n_null,n_rounds,null,hopkins,hopkins_null,hopkins_z,dip_p,verdict,best_k,passing_k,silhouette best k,calinski_harabasz best k,davies_bouldin best k
-gene_expression,801,20,literature,100,100,both,0.797,0.652,12.8,0.0,Weak or ambiguous structure,3.0,3;4;5;6;7;8,5,5,5
+gene_expression,801,20,literature,100,100,both,0.797,0.652,12.2,0.0,Weak or ambiguous structure,7.0,3;4;5;6;7;8,5,5,5
 noise,500,2,literature,100,100,both,0.783,0.745,0.7,0.784,No evidence of clusters,,,3,6,8
 noise_uniform,500,3,literature,100,100,both,0.504,0.712,-5.1,0.993,No evidence of clusters,,,6,8,7
-overlap_blobs,500,2,literature,100,100,both,0.793,0.746,0.9,0.009,Weak or ambiguous structure,4.0,3;4;5,3,4,3
+overlap_blobs,500,2,literature,100,100,both,0.793,0.746,0.9,0.009,Clear structure,3.0,3;4;5,3,4,3
 wholesale,440,6,literature,100,100,both,0.796,0.732,3.7,0.942,Weak or ambiguous structure,,,2,2,3
 wine,178,13,literature,100,100,both,0.704,0.665,2.3,0.075,Clear structure,3.0,3,3,3,3
 wine_shuffled,178,13,literature,100,100,both,0.603,0.606,-0.2,0.609,No evidence of clusters,,,6,2,7

@@ -14,7 +14,7 @@
   - **Calinski–Harabasz:** $k = 5$ on raw score (`703.0` for K-Means, `699.4` for Agglomerative; null-calibrated $z$ peaks at $k = 7$ with $z = 123.6$)
   - **Davies–Bouldin:** $k = 5$ on raw score (`0.756` for K-Means & Agglomerative; null-calibrated $z$ peaks at $k = 6$ with $z = 14.0$)
 - **ClusTrust Verdict:** **Weak or ambiguous structure** *(label triggered because multiple $k \in [3, 8]$ pass every criterion simultaneously rather than a single unique $k$, even though $z$-scores reach `8.2–123.6` and $\text{PAC} = 0.000$)*
-- **Best $k$:** $k = 3$ selected as best-supported by lowest PAC (`0.000`, Resampling stability = `0.89`, Algorithm agreement = `0.99`), while **$k = 5$** matches the true number of cancer types (`stability = 0.94`, `agreement = 0.86`, `PAC = 0.000`) and **$k = 6$** achieves peak stability/agreement (`stability = 0.98`, `agreement = 0.99`, `PAC = 0.000`).
+- **Preferred $k$:** Under the default **`z` rule** (highest mean null-calibrated $z$-score among passing $k$), **$k = 7$** is preferred (mean calibrated $z = 64.73$: Calinski–Harabasz $z = 123.6$, Silhouette $z = 58.9$, Davies–Bouldin $z = 11.7$; `stability = 0.92`, `agreement = 0.82`, `PAC = 0.009`). *(Under the legacy `pac` tie-break rule used for the consensus run below, $k = 3$ was selected as the smallest $k$ tied at `PAC = 0.000`, with `stability = 0.89`, `agreement = 0.99`, while **$k = 5$** matches the true number of cancer types with `stability = 0.94`, `agreement = 0.86`, `PAC = 0.000`.)*
 - **Passing $k$:** **$k \in \{3, 4, 5, 6, 7, 8\}$** (`passes: yes` for all six values; only $k = 2$ failed due to GMM instability: `stability = 0.77`, `agreement = 0.47`).
 
 ---
@@ -28,7 +28,7 @@
 ---
 
 ## 4. Cluster Trust & Dissolved Clusters (Consensus at $k = 3$, K-Means)
-- *Note: Consensus was evaluated at $k = 3$ (the tie-breaker winner for lowest PAC = `0.000`), producing a block-diagonal co-association matrix with near-perfect stability:*
+- *Note: Consensus below was evaluated at $k = 3$ (the tie-breaker winner under `rule="pac"` for lowest PAC = `0.000`; the default `z` rule prefers $k = 7$), producing a block-diagonal co-association matrix with near-perfect stability:*
 - **Cluster 0 ($n = 145$):** Jaccard = `1.00` (**highly stable**), Mean confidence = `1.00` (`KIRC` cluster: 145/146 `KIRC` samples)
 - **Cluster 1 ($n = 218$):** Jaccard = `0.98` (**highly stable**), Mean confidence = `1.00` (merges `COAD` 78/78 + `LUAD` 140/141)
 - **Cluster 2 ($n = 438$):** Jaccard = `0.99` (**highly stable**), Mean confidence = `0.98` (merges `BRCA` 300/300 + `PRAD` 136/136, plus 1 `KIRC` and 1 `LUAD` sample)
@@ -68,12 +68,12 @@
 ---
 
 ## 6. Surprising Findings & Interpretation
-- **Why ClusTrust labeled unmistakable multi-cluster data as "Weak or ambiguous structure" (`best k = 3`) while $k = 5$ achieved `ARI = 0.992`:** Cancer gene expression exhibits strong hierarchical structure—from 3 broad tissue/lineage macro-clusters (`k = 3`: renal `KIRC`, gastrointestinal/pulmonary `COAD+LUAD`, and hormone-related `BRCA+PRAD`), to the 5 distinct primary tumor types (`k = 5`, where every raw internal metric peaks and `ARI = 0.992`), to molecular subtypes within `BRCA` (`k = 6`, where `stability = 0.98` and `agreement = 0.99`). Because six different values of $k$ (`3..8`) passed every ClusTrust threshold simultaneously, ClusTrust flagged multi-$k$ ambiguity rather than picking a single winner, and its tie-breaker selected the most parsimonious zero-PAC partition (`k = 3`, `PAC = 0.000`).
+- **Why ClusTrust labeled unmistakable multi-cluster data as "Weak or ambiguous structure" while $k = 5$ achieved `ARI = 0.992`:** Cancer gene expression exhibits strong hierarchical structure—from 3 broad tissue/lineage macro-clusters (`k = 3`: renal `KIRC`, gastrointestinal/pulmonary `COAD+LUAD`, and hormone-related `BRCA+PRAD`), to the 5 distinct primary tumor types (`k = 5`, where every raw internal metric peaks and `ARI = 0.992`), to finer molecular sub-clusters (`k = 6`, where `stability = 0.98` and `agreement = 0.99`, and `k = 7`, where Calinski–Harabasz $z$ peaks at `123.6` and mean calibrated $z$ reaches `64.73`). Because six different values of $k$ (`3..8`) passed every ClusTrust threshold simultaneously, ClusTrust flagged multi-$k$ ambiguity rather than picking a single winner. Under the default `z` rule, ClusTrust prefers the partition with the highest mean calibrated $z$-score ($k = 7$), whereas the `pac` tie-breaker selects the most parsimonious zero-PAC macro-partition (`k = 3`, `PAC = 0.000`).
 - **Near-perfect recovery at $k = 5$ (`799 / 801` exact matches, `1.000` confidence across every tumor type):** Only 2 outlier samples (1 `KIRC` and 1 `LUAD`) cross into the `BRCA` cluster (Cluster 4), demonstrating that selecting the top 500 most variable genes followed by 20-component PCA preserves virtually 100% of the biological signal separating the five cancer cohorts.
 
 ---
 
 ## 7. Run Configuration & Reproducibility
-- **Preset Used:** Literature run settings (`seed = 42`, preprocessing = z-score standardization + `PCA components = 20`, no log transform in UI since values $\le 100$, missing values = drop, algorithms = `kmeans, agglomerative, gmm`, $k \in [2, 8]$, `100` resamples, `100` null sets, `Null model = both`, `z cutoff = 2.0`, `Indices needed = 2`, `Stability min = 0.8`, `Agreement min = 0.8`, `Consensus algorithm = kmeans`, `Consensus k = 3`)
+- **Preset Used:** Literature run settings (`seed = 42`, preprocessing = z-score standardization + `PCA components = 20`, no log transform in UI since values $\le 100$, missing values = drop, algorithms = `kmeans, agglomerative, gmm`, $k \in [2, 8]$, `100` resamples, `100` null sets, `Null model = both`, `z cutoff = 2.0`, `Indices needed = 2`, `Stability min = 0.8`, `Agreement min = 0.8`, `Preferred-k rule = pac` for saved consensus run, `Consensus algorithm = kmeans`, `Consensus k = 3`)
 - **Run Time:** `3462 s` total (`9 s` indices, `797 s` stability, remaining time for null simulations & consensus)
-- **Replay Matched:** Yes — verified via `python replay.py` against the saved GUI run (`evidence_profile_gui.csv`), reproducing identical `PC1`–`PC20` features, `Weak or ambiguous structure` verdict, `best k = 3`, `passing = [3, 4, 5, 6, 7, 8]`, and index favourites (`6, 7, 6`) with `seed = 42`.
+- **Replay Matched:** Yes — verified via `python replay.py` against the saved GUI run (`evidence_profile_gui.csv`), reproducing identical `PC1`–`PC20` features, `Weak or ambiguous structure` verdict, `passing = [3, 4, 5, 6, 7, 8]`, `preferred k = 7` under default `rule="z"` (and `preferred k = 3` under `rule="pac"`), and index favourites (`6, 7, 6`) with `seed = 42`.

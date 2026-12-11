@@ -14,7 +14,7 @@
   - **Calinski–Harabasz:** $k = 2$ (`14.8`, null-calibrated $z = -2.8$; best null-calibrated $z = -2.2$ at $k = 8$)
   - **Davies–Bouldin:** $k = 8$ (`2.334`, null-calibrated $z = -0.4$; best null-calibrated $z = -0.2$ at $k = 6, 7$)
 - **ClusTrust Verdict:** **No evidence of clusters** (*"No index beats the null data ($z > 2.0$) at any $k$."*)
-- **Best $k$:** **None** (no valid structure at any $k \in [2, 8]$; at $k = 3$: Resampling stability = `0.20`, Algorithm agreement = `0.11`, PAC = `0.823`)
+- **Preferred $k$:** **None** (no valid structure at any $k \in [2, 8]$; at $k = 3$: Resampling stability = `0.20`, Algorithm agreement = `0.11`, PAC = `0.823`)
 - **Passing $k$:** **None** (`passes: no` for every $k \in [2, 8]$)
 
 ---

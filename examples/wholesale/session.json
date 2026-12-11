@@ -33,7 +33,8 @@
     },
     "preset": "literature",
     "consensus_algorithm": "kmeans",
-    "consensus_k": 3
+    "consensus_k": 3,
+    "k_rule": "z"
   },
   "parameters": {
     "z": {
@@ -100,6 +101,12 @@
     }
   },
   "verdict": {
+    "label": "Weak or ambiguous structure",
+    "reason": "Indices beat the null but no k passes every criterion.",
+    "best_k": null,
+    "candidates": []
+  },
+  "verdict_previous_pac_rule": {
     "label": "Weak or ambiguous structure",
     "reason": "Indices beat the null but no k passes every criterion.",
     "best_k": null,

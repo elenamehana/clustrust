@@ -47,7 +47,8 @@
     },
     "preset": "literature",
     "consensus_algorithm": "kmeans",
-    "consensus_k": 3
+    "consensus_k": 3,
+    "k_rule": "z"
   },
   "parameters": {
     "z": {
@@ -114,6 +115,19 @@
     }
   },
   "verdict": {
+    "label": "Weak or ambiguous structure",
+    "reason": "Several k pass every criterion: [3, 4, 5, 6, 7, 8]. Preferred k (z): k = 7. Index favourites: silhouette -> 6, calinski_harabasz -> 7, davies_bouldin -> 6.",
+    "best_k": 7,
+    "candidates": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "verdict_previous_pac_rule": {
     "label": "Weak or ambiguous structure",
     "reason": "Several k pass every criterion: [3, 4, 5, 6, 7, 8]. Lowest PAC: k = 3. Index favourites: silhouette -> 6, calinski_harabasz -> 7, davies_bouldin -> 6.",
     "best_k": 3,
