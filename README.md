@@ -63,7 +63,7 @@ python -m clustrust
    - *literature*: 100 resamples, 100 null sets, both nulls. Much slower
      (roughly an hour on a 2-core laptop for a few hundred rows).
 3. Optional first step: **Check tendency** (Hopkins statistic and dip test).
-4. **Run evidence analysis** gives the verdict,the preferred k (highest mean calibrated z), 
+4. **Run evidence analysis** gives the verdict, the preferred k (highest mean calibrated z), 
    and the table of criteria for every k. Thresholds can be changed and the verdict refreshed with 
    **Update verdict**; **Literature defaults** restores the published values.
 5. **Run consensus** builds the final grouping with confidence per point, trust per
@@ -116,7 +116,7 @@ All use the literature preset (seed 42, k = 2 to 8, three algorithms).
 | `wine_shuffled` | Wine with every column permuted: structureless control | No evidence of clusters |
 | `noise` | 500 points, 2 Gaussian variables, no groups | No evidence of clusters |
 | `noise_uniform` | 500 points, 3 uniform variables, no groups | No evidence of clusters |
-| `overlap_blobs` | 500 points, 4 overlapping true groups | Weak or ambiguous (k = 3, 4, 5 pass; best k = 4) |
+| `overlap_blobs` | 500 points, 4 overlapping true groups | Clear structure (k = 3, 4, 5 pass; preferred k = 3) |
 
 Each folder has a `replay.py` (run it inside the folder to reproduce the analysis),
 a `NOTES.md` where available, and a `DATA_LICENSE.md` with the source and licence.

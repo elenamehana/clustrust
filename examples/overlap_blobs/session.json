@@ -29,7 +29,7 @@
     },
     "preset": "literature",
     "consensus_algorithm": "kmeans",
-    "consensus_k": 4,
+    "consensus_k": 3,
     "k_rule": "z"
   },
   "parameters": {

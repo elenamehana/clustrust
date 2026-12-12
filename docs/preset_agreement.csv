@@ -1,0 +1,15 @@
+dataset,preset,seconds,verdict_literature,verdict,same_verdict,passing_literature,passing,passing_jaccard,best_k_literature,best_k,z_decisions_agree,max_abs_stability_diff
+gene_expression,quick,226,Weak or ambiguous structure,Weak or ambiguous structure,True,3;4;5;6;7;8,3;4;5;6;7;8,1.0,7.0,6.0,1.0,0.034
+gene_expression,quick_both,327,Weak or ambiguous structure,Weak or ambiguous structure,True,3;4;5;6;7;8,3;4;5;6;7;8,1.0,7.0,6.0,1.0,0.034
+noise,quick,214,No evidence of clusters,No evidence of clusters,True,,,1.0,,,1.0,0.027
+noise,quick_both,277,No evidence of clusters,No evidence of clusters,True,,,1.0,,,1.0,0.027
+noise_uniform,quick,216,No evidence of clusters,Weak or ambiguous structure,False,,,1.0,,,0.19,0.041
+noise_uniform,quick_both,275,No evidence of clusters,No evidence of clusters,True,,,1.0,,,1.0,0.041
+overlap_blobs,quick,212,Clear structure,Weak or ambiguous structure,False,3;4;5,3;4;5,1.0,3.0,4.0,0.762,0.028
+overlap_blobs,quick_both,289,Clear structure,Clear structure,True,3;4;5,3;4;5,1.0,3.0,3.0,1.0,0.028
+wholesale,quick,221,Weak or ambiguous structure,Weak or ambiguous structure,True,,,1.0,,,0.905,0.016
+wholesale,quick_both,310,Weak or ambiguous structure,Weak or ambiguous structure,True,,,1.0,,,1.0,0.016
+wine,quick,213,Clear structure,Clear structure,True,3,3,1.0,3.0,3.0,1.0,0.048
+wine,quick_both,285,Clear structure,Clear structure,True,3,3,1.0,3.0,3.0,1.0,0.048
+wine_shuffled,quick,213,No evidence of clusters,No evidence of clusters,True,,,1.0,,,1.0,0.034
+wine_shuffled,quick_both,270,No evidence of clusters,No evidence of clusters,True,,,1.0,,,1.0,0.034

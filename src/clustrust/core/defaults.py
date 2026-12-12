@@ -21,8 +21,6 @@ DEFAULTS = {
                       "source": "Steinley 2004 'good' band, applied to agreement between algorithms by analogy"},
     "pac_low": {"value": 0.10, "kind": "literature", "source": "Senbabaoglu et al. 2014"},
     "pac_high": {"value": 0.90, "kind": "literature", "source": "Senbabaoglu et al. 2014"},
-    "pac_rule": {"value": "lowest", "kind": "literature",
-                 "source": "Senbabaoglu et al. 2014: the k with the lowest PAC is preferred"},
     "min_indices": {"value": 2, "kind": "literature",
                     "source": "Majority rule across indices, as in NbClust (Charrad et al. 2014; verify)"},
     "n_rounds": {"value": 100, "kind": "literature",

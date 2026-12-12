@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clustrust"
-version = "0.1.0"
+version = "0.1.1"
 description = "Null-calibrated desktop tool and library for judging how many clusters a dataset contains and whether they can be trusted"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [
     { name = "Elena Mehana" },
-    { name = "Lynn Lichaa" },
+    { name = "Lynn Lichaa El Khoury" },
 ]
 keywords = ["clustering", "cluster validity", "stability", "consensus clustering",
             "null calibration", "reproducibility"]

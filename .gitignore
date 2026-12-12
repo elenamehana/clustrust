@@ -21,3 +21,6 @@ exported_session/
 
 # Raw data files
 examples/gene_expression/raw/
+
+# Manuscript / paper files
+paper/

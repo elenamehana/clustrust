@@ -17,7 +17,7 @@ N_NULL = 100
 NULL_MODEL = 'both'
 THRESHOLDS = {'z': 2.0, 'min_indices': 2, 'stability': 0.8, 'agreement': 0.8}
 CONS_ALGO = 'kmeans'
-CONS_K = 4
+CONS_K = 3
 RULE = 'z'
 
 df = load_csv('overlap_blobs.csv')

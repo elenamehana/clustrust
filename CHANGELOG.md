@@ -2,12 +2,13 @@
 
 All notable changes to `clustrust` will be documented in this file.
 
-## - 2026-12-11
+## [0.1.1] - 2026-12-12
 ### Changed
 - Changed the preferred-k selection rule from lowest PAC to highest mean calibrated z-score (controlled via the `k_rule` parameter).
-- Recomputed verdicts for the `overlap_blobs` and `gene_expression` case studies to reflect the updated rule.
+- Recomputed verdicts and case-study summaries for `overlap_blobs` and `gene_expression` to reflect the updated rule.
+- Added held-out 700-dataset simulation benchmark reports (`benchmarks/report_recomputed.csv`) and archived initial Gaussian-only pilot runs (`benchmarks/archive/`).
 
-## - 2026-12-04
+## [0.1.0] - 2026-12-04
 ### Added
 - **Core library:** K-means, agglomerative clustering, and Gaussian mixture models; silhouette, Calinski-Harabasz, and Davies-Bouldin indices.
 - **Stability & consensus:** Resampling stability, consensus clustering, PAC, per-point confidence, per-cluster Jaccard stability, and cross-algorithm agreement.
