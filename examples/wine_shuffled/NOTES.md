@@ -12,7 +12,7 @@
 - **Single-Index Best $k$ (raw scores):**
   - **Silhouette:** $k = 6$ (`0.074`, meaning: `none`, null-calibrated $z = -1.3$; best null-calibrated $z = -0.6$ at $k = 8$)
   - **Calinski–Harabasz:** $k = 2$ (`14.8`, null-calibrated $z = -2.8$; best null-calibrated $z = -2.2$ at $k = 8$)
-  - **Davies–Bouldin:** $k = 8$ (`2.334`, null-calibrated $z = -0.4$; best null-calibrated $z = -0.2$ at $k = 6, 7$)
+  - **Davies–Bouldin:** $k = 7$ (`2.305`, null-calibrated $z = -0.2$; tied for best null-calibrated $z = -0.2$ with $k = 6$)
 - **ClusTrust Verdict:** **No evidence of clusters** (*"No index beats the null data ($z > 2.0$) at any $k$."*)
 - **Preferred $k$:** **None** (no valid structure at any $k \in [2, 8]$; at $k = 3$: Resampling stability = `0.20`, Algorithm agreement = `0.11`, PAC = `0.823`)
 - **Passing $k$:** **None** (`passes: no` for every $k \in [2, 8]$)
@@ -43,7 +43,7 @@
 
 ## 6. Surprising Findings & Interpretation
 - **Negative null-calibrated $z$-scores ($z = -3.2$ to $-0.2$):** The shuffled dataset scores *worse* than ClusTrust's parametric null baseline across all $k$. Because independent column permutation preserves heavy tails and skewness in the original Wine marginals without any covariance structure, random partitions score lower than Gaussian/uniform reference nulls.
-- **Uncalibrated single-index metrics still pick "winners" ($k = 6, 2, 8$) despite pure noise:** Without null calibration or stability gating, raw Silhouette (`0.074` at $k=6$), Calinski–Harabasz (`14.8` at $k=2$), and Davies–Bouldin (`2.334` at $k=8$) all nominate arbitrary $k$ values that disagree with each other. ClusTrust's null-calibrated z-scores, low stability (`0.20–0.26`), and low agreement (`0.11–0.43`) successfully prevent false-positive cluster discovery.
+- **Uncalibrated single-index metrics still pick "winners" ($k = 6, 2, 7$) despite pure noise:** Without null calibration or stability gating, raw Silhouette (`0.074` at $k=6$), Calinski–Harabasz (`14.8` at $k=2$), and Davies–Bouldin (`2.305` at $k=7$) all nominate arbitrary $k$ values that disagree with each other. ClusTrust's null-calibrated z-scores, low stability (`0.20–0.26`), and low agreement (`0.11–0.43`) successfully prevent false-positive cluster discovery.
 
 ---
 

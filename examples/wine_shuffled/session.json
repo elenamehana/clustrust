@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-02T23:12:44",
+  "created": "2026-12-13T17:53:15",
   "settings": {
     "csv_path": "wine_shuffled.csv",
     "columns": [
@@ -39,9 +39,9 @@
       "agreement": 0.8
     },
     "preset": "literature",
+    "k_rule": "z",
     "consensus_algorithm": "kmeans",
-    "consensus_k": 3,
-    "k_rule": "z"
+    "consensus_k": 3
   },
   "parameters": {
     "z": {
@@ -91,11 +91,17 @@
       "default": 0.8,
       "kind": "literature",
       "source": "Ben-Hur, Elisseeff & Guyon 2002 (fraction not much smaller than 1); Wilkerson & Hayes 2010 (ConsensusClusterPlus default pItem = 0.8)"
+    },
+    "k_rule": {
+      "used": "z",
+      "default": "z",
+      "kind": "ours",
+      "source": "Chosen on tuning seeds 1000-1049 of the simulation benchmark (--null both, 50 datasets x 5 structured scenarios), declared before the report seeds 2000-2099. Alternatives: lowest PAC (Senbabaoglu et al. 2014), index vote, smallest stable k."
     }
   },
   "environment": {
-    "python": "3.12.4",
-    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.22631-SP0",
     "packages": {
       "numpy": "1.26.4",
       "pandas": "2.2.2",
@@ -104,16 +110,10 @@
       "matplotlib": "3.8.4",
       "joblib": "1.4.2",
       "diptest": "0.12.0",
-      "clustrust": "0.1.0"
+      "clustrust": "0.1.1"
     }
   },
   "verdict": {
-    "label": "No evidence of clusters",
-    "reason": "No index beats the null data (z > 2.0) at any k.",
-    "best_k": null,
-    "candidates": []
-  },
-  "verdict_previous_pac_rule": {
     "label": "No evidence of clusters",
     "reason": "No index beats the null data (z > 2.0) at any k.",
     "best_k": null,

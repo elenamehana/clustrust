@@ -12,7 +12,7 @@
 - **Single-Index Best $k$ (raw scores):**
   - **Silhouette:** $k = 2$ (`0.290` for K-Means, `0.266` for GMM, meaning: `weak`; null-calibrated $z = 2.9$ at $k = 2$, peaking at $z = 3.4$ for $k = 6$)
   - **Calinski–Harabasz:** $k = 2$ (`189.0` for K-Means, `165.4` for GMM; null-calibrated $z = 0.7$, below the $2.0$ cutoff)
-  - **Davies–Bouldin:** $k = 2$ (`1.352` for K-Means, `1.391` for GMM; null-calibrated $z = 1.3$, below the $2.0$ cutoff)
+  - **Davies–Bouldin:** $k = 3$ (`1.341` for K-Means, `1.391` for GMM; null-calibrated $z = 1.2$, below the $2.0$ cutoff)
 - **ClusTrust Verdict:** **Weak or ambiguous structure** (*"Indices beat the null but no $k$ passes every criterion."*)
 - **Preferred $k$:** **None formally passes all gates**, though **$k = 2$** is the strongest candidate across every metric (Resampling stability = `0.78`, Algorithm agreement = `0.64`, PAC = `0.079` — just shy of the `0.80` stability/agreement cutoffs).
 - **Passing $k$:** **None** (`passes: no` for all $k \in [2, 8]$)

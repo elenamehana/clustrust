@@ -30,3 +30,7 @@ for k in sorted({cfg["consensus_k"], true_k}):
     print(pd.crosstab(truth, labels, rownames=["true"], colnames=["found"]))
     print("mean point confidence per true class:")
     print(pd.Series(conf).groupby(truth).mean().round(3).to_string())
+    
+    
+    
+   

@@ -21,9 +21,9 @@
 
 ## 3. Clustering Tendency & Verdict Agreement
 - **Tendency Result:**
-  - **Hopkins Statistic:** `0.704` vs. correlation-matched null baseline `0.667 ± 0.017` ($z = 2.2$)
+  - **Hopkins Statistic:** `0.704` vs. correlation-matched null baseline `0.665 ± 0.017` ($z = 2.3$)
   - **Hartigan's Dip Test (on PC1):** $p = 0.075$ (borderline unimodal along a single 1D projection)
-- **Agreement with Verdict:** **Yes (overall agreement with nuance).** While the raw Hopkins value (`0.704`) is slightly below the traditional `0.75` uniform-random heuristic and 1D PC1 overlaps across cultivars ($p = 0.075$), Hopkins significantly beats the correlation-matched null baseline ($z = 2.2$), aligning with the final **Clear structure** verdict at $k = 3$.
+- **Agreement with Verdict:** **Yes (overall agreement with nuance).** While the raw Hopkins value (`0.704`) is slightly below the traditional `0.75` uniform-random heuristic and 1D PC1 overlaps across cultivars ($p = 0.075$), Hopkins significantly beats the correlation-matched null baseline ($z = 2.3$), aligning with the final **Clear structure** verdict at $k = 3$.
 
 ---
 

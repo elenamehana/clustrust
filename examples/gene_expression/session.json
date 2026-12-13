@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-03T11:09:50",
+  "created": "2026-12-13T17:02:13",
   "settings": {
     "csv_path": "gene_expression.csv",
     "columns": [
@@ -46,9 +46,9 @@
       "agreement": 0.8
     },
     "preset": "literature",
+    "k_rule": "z",
     "consensus_algorithm": "kmeans",
-    "consensus_k": 7,
-    "k_rule": "z"
+    "consensus_k": 7
   },
   "parameters": {
     "z": {
@@ -98,11 +98,17 @@
       "default": 0.8,
       "kind": "literature",
       "source": "Ben-Hur, Elisseeff & Guyon 2002 (fraction not much smaller than 1); Wilkerson & Hayes 2010 (ConsensusClusterPlus default pItem = 0.8)"
+    },
+    "k_rule": {
+      "used": "z",
+      "default": "z",
+      "kind": "ours",
+      "source": "Chosen on tuning seeds 1000-1049 of the simulation benchmark (--null both, 50 datasets x 5 structured scenarios), declared before the report seeds 2000-2099. Alternatives: lowest PAC (Senbabaoglu et al. 2014), index vote, smallest stable k."
     }
   },
   "environment": {
-    "python": "3.12.4",
-    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.22631-SP0",
     "packages": {
       "numpy": "1.26.4",
       "pandas": "2.2.2",
@@ -111,26 +117,13 @@
       "matplotlib": "3.8.4",
       "joblib": "1.4.2",
       "diptest": "0.12.0",
-      "clustrust": "0.1.0"
+      "clustrust": "0.1.1"
     }
   },
   "verdict": {
     "label": "Weak or ambiguous structure",
     "reason": "Several k pass every criterion: [3, 4, 5, 6, 7, 8]. Preferred k (z): k = 7. Index favourites: silhouette -> 6, calinski_harabasz -> 7, davies_bouldin -> 6.",
     "best_k": 7,
-    "candidates": [
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
-    ]
-  },
-  "verdict_previous_pac_rule": {
-    "label": "Weak or ambiguous structure",
-    "reason": "Several k pass every criterion: [3, 4, 5, 6, 7, 8]. Lowest PAC: k = 3. Index favourites: silhouette -> 6, calinski_harabasz -> 7, davies_bouldin -> 6.",
-    "best_k": 3,
     "candidates": [
       3,
       4,

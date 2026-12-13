@@ -21,9 +21,9 @@
 
 ## 3. Clustering Tendency & Verdict Agreement
 - **Tendency Result:**
-  - **Hopkins Statistic:** `0.797` vs. correlation-matched null baseline `0.652 ± 0.011` ($z = 12.4$) — *"Clustering tendency: above the literature cutoff and above structureless data."*
+  - **Hopkins Statistic:** `0.797` vs. correlation-matched null baseline `0.652 ± 0.011` ($z = 12.8$) — *"Clustering tendency: above the literature cutoff and above structureless data."*
   - **Hartigan's Dip Test (on PC1):** $p = 0.000$ (strongly multimodal; PC1 vs. PC2 scatter shows clearly separated tumor islands, with `KIRC` isolated on the far right at $\text{PC1} \in [15, 30]$ and distinct sub-clouds along $\text{PC2}$)
-- **Agreement with Verdict:** **Strong tendency confirmed, with multi-scale hierarchy.** Both Hopkins ($z = 12.4$) and Hartigan's Dip Test ($p = 0.000$) confirm unmistakable multi-cluster structure. ClusTrust's *"Weak or ambiguous structure"* tag reflects **multi-$k$ ambiguity** (all $k = 3 \dots 8$ pass every threshold cleanly) rather than weak separation.
+- **Agreement with Verdict:** **Strong tendency confirmed, with multi-scale hierarchy.** Both Hopkins ($z = 12.8$) and Hartigan's Dip Test ($p = 0.000$) confirm unmistakable multi-cluster structure. ClusTrust's *"Weak or ambiguous structure"* tag reflects **multi-$k$ ambiguity** (all $k = 3 \dots 8$ pass every threshold cleanly) rather than weak separation.
 
 ---
 
