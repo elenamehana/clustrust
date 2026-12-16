@@ -2,6 +2,10 @@
 
 All notable changes to `clustrust` will be documented in this file.
 
+## [0.1.2] - 2026-12-16
+### Changed
+- Regenerated case-study sessions and sensitivity benchmark outputs under the updated z-score selection rule (`k_rule = "z"`).
+
 ## [0.1.1] - 2026-12-12
 ### Changed
 - Changed the preferred-k selection rule from lowest PAC to highest mean calibrated z-score (controlled via the `k_rule` parameter).

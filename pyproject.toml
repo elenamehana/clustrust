@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clustrust"
-version = "0.1.1"
+version = "0.1.2"
 description = "Null-calibrated desktop tool and library for judging how many clusters a dataset contains and whether they can be trusted"
 readme = "README.md"
 requires-python = ">=3.10"
